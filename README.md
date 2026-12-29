@@ -23,24 +23,39 @@
   - **Components:** Dot-grid backdrop, hard-shadow Neo-Brutalist cards, thick-bordered pill buttons, and creator channel cards
 - **GitHub Actions CI APK Workflow:** Ready-to-run workflow at `.github/workflows/android-apk.yml` that builds `assembleSideloadDebug` and uploads `teta-sky-debug-apk`.
 
+## Download (Release APKs)
+
+Grab the APK you need from the **Releases** page:
+
+| APK | ABIs | Use it for |
+| --- | --- | --- |
+| `teta-sky-sideload-arm64-v8a-release.apk` | `arm64-v8a` | Almost every modern Android phone (smallest download) |
+| `teta-sky-sideload-armeabi-v7a-release.apk` | `armeabi-v7a` | Older 32-bit phones |
+| `teta-sky-sideload-universal-release.apk` | `arm64-v8a` + `armeabi-v7a` | One file that installs on any ARM phone |
+
+Install: allow "Install unknown apps" for your browser/Files app, then open the APK.
+The release APKs are signed with the project's debug certificate unless `SKYDIVE_KEYSTORE_*` signing secrets are set, so keep one build installed (a differently signed build needs an uninstall first).
+
 ## How to Build the APK (GitHub Actions — Recommended)
 
-1. Unzip `teta-sky-umaiz-sufiyan.zip` and push the contents to a new GitHub repository.
+1. Push the repository to GitHub.
 2. Open the **Actions** tab in your repository.
-3. Run **Build teta(∅)-sky Android Debug APK** (or push to `main` / `master`).
-4. Download the compiled APK from the **Artifacts** section (`teta-sky-debug-apk`).
+3. Run **Release teta(∅)-sky APKs (arm64, armv7, universal)** to build the release APKs and publish them to a GitHub Release.
+   Run **Build teta(∅)-sky Android Debug APK** to get a debug APK artifact.
 
 ## Local Gradle Build
 
 ```bash
 chmod +x gradlew
-./gradlew assembleSideloadDebug --stacktrace --no-daemon
+./gradlew assembleSideloadRelease --stacktrace --no-daemon
 ```
 
-The output APK will be created at:
+The output APKs are created at:
 
 ```
-app/build/outputs/apk/sideload/debug/teta-sky-sideload-debug.apk
+app/build/outputs/apk/sideload/release/teta-sky-sideload-arm64-v8a-release.apk
+app/build/outputs/apk/sideload/release/teta-sky-sideload-armeabi-v7a-release.apk
+app/build/outputs/apk/sideload/release/teta-sky-sideload-universal-release.apk
 ```
 
 ---
