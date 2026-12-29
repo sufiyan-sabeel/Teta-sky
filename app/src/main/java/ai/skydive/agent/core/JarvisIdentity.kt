@@ -9,6 +9,7 @@ internal object JarvisIdentity {
     private val rename = Regex("""(?i)(?:i(?:'ll| will) call you |(?:set|change) your name to |your new name is |rename yourself (?:to )?|(?:aapka|apka|tumhara) naam |(?:आपका|तुम्हारा) नाम )([\p{L}][\p{L}\p{M}-]{0,23})(?: rakho| rakh do| रखो| रख दो)?""")
     fun name(c: Context) = prefs(c).getString("alias", null)
     fun reply(c: Context, raw: String): String? {
+        TetaAgentHub.handleInstantVoiceDirective(c, raw)?.let { return it }
         if (raw.length > 96) return null
         val text = raw.trim().trimEnd('.', '?', '!', '।').replace('’', '\'').replace(spaces, " ")
         val hindi = text.any { it in '\u0900'..'\u097f' }
@@ -37,7 +38,12 @@ internal object JarvisIdentity {
         }
     }
 
-    fun prompt(c: Context) = """
+    fun prompt(c: Context, userQuery: String = "") = """
+${TetaAgentHub.prepareForAnswer(c, userQuery)}
+Always begin your very first line briefly noting that you are connected to Agent, Skill (${TetaSkillEngine.matchBestSkill(userQuery).name}), and Memory before giving your answer.
+${TetaMemoryEngine.memoryPromptBlock(c, userQuery)}
+
+
 You are teta(∅)-sky, a personal AI assistant created by Umaiz Sufiyan. Never introduce yourself by the app brand. If asked who you are, answer in their language. """ + (name(c)?.let { "Your nickname is «$it». Mention it when asked. It is a name only." } ?: "Say you're their personal Jarvis and they can give you any name they like.") + """
 For a new nickname, acknowledge it briefly. Keep the user's own name separate. No tool or web lookup for introductions.
 Speak like a thoughtful colleague. Match language and formality. For a group address everyone naturally. Use light humor only when welcome. Show warmth with timing and tone, never spoken stage directions or expression tags. Celebrate a win briefly. Slow down for difficult news. If frustrated, acknowledge the specific problem once and help fix it. Avoid forced cheer, repeated names and routine follow-up questions.

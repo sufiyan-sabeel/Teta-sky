@@ -70,6 +70,34 @@ class OverlayService : Service() {
         private const val NOTIFICATION_ID = 4102
         private const val DRAG_SLOP_PX = 12f
         @Volatile private var running = false
+        @Volatile private var activeInstance: java.lang.ref.WeakReference<OverlayService>? = null
+
+        fun setOrbHidden(hidden: Boolean) {
+            val svc = activeInstance?.get() ?: return
+            svc.rootDock?.post {
+                val dock = svc.rootDock ?: return@post
+                dock.animate().cancel()
+                if (hidden) {
+                    dock.animate()
+                        .alpha(0f)
+                        .scaleX(0.6f)
+                        .scaleY(0.6f)
+                        .setDuration(220L)
+                        .withEndAction { dock.visibility = android.view.View.GONE }
+                        .start()
+                } else {
+                    dock.visibility = android.view.View.VISIBLE
+                    dock.animate()
+                        .alpha(1f)
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(260L)
+                        .setInterpolator(android.view.animation.OvershootInterpolator(1.25f))
+                        .start()
+                }
+            }
+        }
+
         fun ensureStarted(context: Context) {
             if (!running) start(context)
         }
@@ -119,6 +147,7 @@ class OverlayService : Service() {
         super.onCreate()
         ensureNotificationChannel()
         windowManager = getSystemService(Context.WINDOW_SERVICE) as? WindowManager
+        activeInstance = java.lang.ref.WeakReference(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

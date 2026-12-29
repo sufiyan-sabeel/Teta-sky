@@ -85,7 +85,7 @@ object SmartLocalBrain {
         "hi", "hey", "hello", "hii", "hiii", "yo", "namaste", "namaskar",
         "good morning", "good afternoon", "good evening",
         "नमस्ते", "नमस्कार", "हेलो", "हाय", "सुप्रभात", "शुभ संध्या",
-        "hi deepx", "hello deepx", "hey deepx", "deepx", "deep x", "hi skydive", "hello skydive", "hey skydive", "hey jarvis", "hi jarvis", "hello jarvis", "jarvis"
+        "hey teta", "hi teta", "hello teta", "teta", "teta sky", "theta", "hi deepx", "hello deepx", "hey deepx", "deepx", "deep x", "hi skydive", "hello skydive", "hey skydive", "hey jarvis", "hi jarvis", "hello jarvis", "jarvis"
     )
 
     /**

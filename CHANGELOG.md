@@ -1,5 +1,14 @@
 # Skydive Android Agent — Changelog
 
+## v1.0.0 — teta(∅)-sky Agent Hub: Wake Word, Skill Engine, Memory & Sharingan Orb
+
+- **Teta Agent Hub (`TetaAgentHub.kt`)**: unified Agent + wake word + Memory + Skill hub. Live `TetaConnectionState` banner (`Connected: Agent • Skill • Memory`), 8 built-in skills (`TetaSkillEngine`), and persistent memory entries (`TetaMemoryEngine`).
+- **Wake word “teta”**: `teta`, `teta sky`, `theta`, `टेटा` (and `hey teta` etc.) now wake the assistant in `JarvisPlan` and `SmartLocalBrain`, alongside the existing Jarvis/DeepX greetings.
+- **Voice-instant controls**: say “sharingan on”, “mangekyo”, “sharingan off”, “hide orb”, “show orb” — handled instantly in `JarvisIdentity.reply` without a round-trip to the AI.
+- **Sharingan / Anime Orb (`TetaOrbAndSharinganUi.kt`)**: 3-Tomoe and Mangekyo Sharingan eye orb, anime orb avatars, `TetaConnectionStatusPill` and `TetaControlStrip` on the home cockpit; orb can be hidden and restored (also animates the floating overlay dock via `OverlayService.setOrbHidden`).
+- **Custom cursors (`SkydiveCursorView.kt`)**: Neo Lime, Sharingan Eye, Anime Kunai, Mecha Cross, Void-∅ Halo, Amber Orbit, selectable and persisted in `AgentPrefs`.
+- **New 3D companion presets**: Sharingan Eye, Kitsune-Bot, Cyber-Ninja, Mecha-Chibi, Void-∅ Sage. Default UI font preset is now `hud`.
+
 ## v3.0.0 — Jarvis Edition: Streaming Hybrid Brain, 3-Pass Visual Ink, Cross-Script EN/HI Grounding & Play-Store-Safe 64-Bit Build
 
 ### Backend Architecture Upgrades

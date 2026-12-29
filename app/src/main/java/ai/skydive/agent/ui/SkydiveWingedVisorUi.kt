@@ -66,6 +66,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -683,6 +684,12 @@ fun WingedVisorCockpitHeroCard(
                 .padding(horizontal = 18.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            val tetaState by ai.skydive.agent.core.TetaAgentHub.state.collectAsState()
+            val tetaCtx = LocalContext.current
+            TetaConnectionStatusPill(
+                compact = true,
+                modifier = Modifier.padding(bottom = 8.dp)
+            )
             // Top Telemetry Strip
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -729,11 +736,38 @@ fun WingedVisorCockpitHeroCard(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            // Center Living Companion Stage (WingedVisorEmblem OR custom JarvisRobotCompanion)
+            // Center Living Companion Stage (Sharingan Eye Orb OR WingedVisorEmblem / Anime Orb)
             Box(
                 modifier = Modifier.pressBounce(onClick = onPrimarySessionAction),
                 contentAlignment = Alignment.Center
             ) {
+                if (tetaState.orbHidden) {
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = Color(0xFFC7F750),
+                        border = BorderStroke(2.dp, Color(0xFF131816)),
+                        modifier = Modifier.pressBounce {
+                            ai.skydive.agent.core.TetaAgentHub.setOrbHidden(tetaCtx, false)
+                            ai.skydive.agent.overlay.OverlayService.setOrbHidden(false)
+                        }
+                    ) {
+                        Text(
+                            text = "ORB HIDDEN • TAP TO SHOW",
+                            color = Color(0xFF131816),
+                            fontSize = 11.sp,
+                            fontFamily = FontFamily.Monospace,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                        )
+                    }
+                } else if (tetaState.sharinganLevel > 0) {
+                    TetaSharinganEyeOrb(
+                        size = 148.dp,
+                        level = tetaState.sharinganLevel,
+                        audioLevel = audioLevel,
+                        onClick = { ai.skydive.agent.core.TetaAgentHub.cycleSharinganMode(tetaCtx) }
+                    )
+                } else 
                 if (customCenterStage != null) {
                     customCenterStage()
                 } else {

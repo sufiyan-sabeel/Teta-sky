@@ -5,7 +5,7 @@ import android.content.Context
 import org.json.JSONArray
 
 object JarvisPlan {
-    private val wake = Regex("""^(?:hey\s+)?(?:jarvis|जार्विस)[,!:।\s]+""", RegexOption.IGNORE_CASE)
+    private val wake = Regex("""^(?:(?:hey|hi|hello|yo|ok)\s+)?(?:teta(?:\s*[-∅]?\s*sky)?|theta|टेटा|jarvis|जार्विस)[,!:।\s]+""", RegexOption.IGNORE_CASE)
     private val start = Regex("""^(?:start plan|new plan|प्लान शुरू करो)[:\s]+(.+)$""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
     private val separator = Regex("""\s*(?:;|\n|\s+(?:and then|then|फिर|phir)\s+)\s*""", RegexOption.IGNORE_CASE)
 

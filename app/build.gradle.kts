@@ -13,8 +13,8 @@ android {
         applicationId = "com.umaizsufiyan.tetasky"
         minSdk = 26
         targetSdk = 36
-        versionCode = 70
-        versionName = "4.6.3"
+        versionCode = 71
+        versionName = "1.0.0"
         base.archivesName.set("teta-sky")
 
         testInstrumentationRunner = "ai.skydive.agent.DeviceProbe"
@@ -23,7 +23,7 @@ android {
         }
     }
 
-    // Per-ABI release APKs: arm64-v8a, armeabi-v7a, plus one universal APK covering both.
+    // Per-ABI release APKs: arm64-v8a, armeabi-v7a, plus one universal APK covering every ABI.
     splits {
         abi {
             isEnable = true

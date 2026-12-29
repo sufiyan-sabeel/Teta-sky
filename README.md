@@ -31,7 +31,7 @@ Grab the APK you need from the **Releases** page:
 | --- | --- | --- |
 | `teta-sky-sideload-arm64-v8a-release.apk` | `arm64-v8a` | Almost every modern Android phone (smallest download) |
 | `teta-sky-sideload-armeabi-v7a-release.apk` | `armeabi-v7a` | Older 32-bit phones |
-| `teta-sky-sideload-universal-release.apk` | `arm64-v8a` + `armeabi-v7a` | One file that installs on any ARM phone |
+| `teta-sky-sideload-universal-release.apk` | every ABI in the build | One file that installs on any phone |
 
 Install: allow "Install unknown apps" for your browser/Files app, then open the APK.
 The release APKs are signed with the project's debug certificate unless `SKYDIVE_KEYSTORE_*` signing secrets are set, so keep one build installed (a differently signed build needs an uninstall first).
