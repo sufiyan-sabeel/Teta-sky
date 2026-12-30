@@ -121,6 +121,16 @@ object TetaAgentHub {
             _state.value = _state.value.copy(wakeDetected = true)
         }
 
+        ai.skydive.agent.focus.CrimsonFocusVoice.asked(text)?.let { enable ->
+            ai.skydive.agent.focus.CrimsonFocusController.setManualActive(context, enable)
+            setSharinganLevel(context, if (enable) 1 else 0)
+            if (enable) setOrbHidden(context, false)
+            return if (enable) {
+                "Crimson Focus mode activated."
+            } else {
+                "Crimson Focus deactivated. Returning to normal mode."
+            }
+        }
         return when {
             mangekyoRegex.containsMatchIn(text) -> {
                 setSharinganLevel(context, 2)

@@ -1,5 +1,14 @@
 # Skydive Android Agent — Changelog
 
+## v1.1.0 — Crimson Focus Mode, Execution Guardian & Day Planner
+
+- **Crimson Focus Mode (`CrimsonFocusEngine.kt`, `CrimsonIrisAndCockpitUi.kt`)**: mechanical crimson iris companion (`CrimsonMechanicalIris`), reasoning states (Idle / Listening / Thinking / Deep Reasoning / Speaking / Completed), persisted focus settings (`CrimsonFocusController`) and voice toggle (`CrimsonFocusVoice`, e.g. “crimson focus on/off” — also flips the Sharingan orb on).
+- **Execution Guardian (`ExecutionGuardian.kt`)**: risk classes (READ, REVERSIBLE, CONSEQUENTIAL, IRREVERSIBLE), verdicts (ALLOW, ASK_OWNER, DENY), action origins (OWNER, MODEL, EXTERNAL_UNTRUSTED), secret redaction, and an owner-controlled Emergency Stop / resume (`emergencyStop`, `resumeByOwner`).
+- **Provider registry (`ProviderRegistry` / `AiProviderSpec`)**: provider list with base URLs, API-key requirements, streaming and timeout metadata.
+- **Day Planner (`planning/DayPlannerEngine.kt`)**: persisted tasks with priority (High / Medium / Low), due dates, overdue detection, completion, delete and a generated daily briefing.
+- **Glass cockpit overlay (`GlassCockpitOverlay`)** and restored / fixed `StudioTelemetryPill` and `StudioGlassChip` in `LiquidStudioComponents.kt`.
+- **Tests**: `ItachiIntegrationTest` covering the Guardian, Crimson Focus and Day Planner logic.
+
 ## v1.0.0 — teta(∅)-sky Agent Hub, Skills Center & Memory Vault
 
 - **Teta Agent Hub (`TetaAgentHub.kt`)**: unified Agent + wake word + Memory + Skill hub. Live `TetaConnectionState` banner (`Connected: Agent • Skill • Memory`), built-in skills (`TetaSkillEngine`) and persistent memory entries (`TetaMemoryEngine`).
@@ -10,7 +19,6 @@
 - **New 3D companion presets**: Sharingan Eye, Kitsune-Bot, Cyber-Ninja, Mecha-Chibi, Void-∅ Sage; default UI font preset is now `hud`.
 - **Skills Center (`TetaSkillsCenter.kt`, `TetaV2Screens.kt`)**: registered skill definitions with enable/disable state, permission checks, execution handlers and history; 13 core skills plus Sharingan Focus and Anime Companions.
 - **Memory Vault (`TetaMemoryManager.kt`, `TetaV2Screens.kt`)**: SQLite-backed (`teta_memory_v2.db`) structured memory with 10 categories, importance, dedupe and a privacy guard for sensitive content.
-- **Neo-Brutalist home cockpit**: reworked cockpit card styling (ink border, acid-lime actions, cream text) and an expandable floating answer card.
 
 ## v3.0.0 — Jarvis Edition: Streaming Hybrid Brain, 3-Pass Visual Ink, Cross-Script EN/HI Grounding & Play-Store-Safe 64-Bit Build
 

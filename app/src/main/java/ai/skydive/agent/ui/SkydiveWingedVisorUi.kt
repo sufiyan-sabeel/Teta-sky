@@ -667,6 +667,16 @@ fun WingedVisorCockpitHeroCard(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             val tetaState by ai.skydive.agent.core.TetaAgentHub.state.collectAsState()
+            androidx.compose.runtime.LaunchedEffect(sessionState) {
+                val mapped = when (sessionState) {
+                    JarvisSessionState.LISTENING -> ai.skydive.agent.focus.CrimsonReasoningState.LISTENING
+                    JarvisSessionState.THINKING -> ai.skydive.agent.focus.CrimsonReasoningState.THINKING
+                    JarvisSessionState.SPEAKING -> ai.skydive.agent.focus.CrimsonReasoningState.SPEAKING
+                    JarvisSessionState.EXECUTING -> ai.skydive.agent.focus.CrimsonReasoningState.DEEP_REASONING
+                    else -> ai.skydive.agent.focus.CrimsonReasoningState.IDLE
+                }
+                ai.skydive.agent.focus.CrimsonFocusController.onReasoningStateChanged(mapped)
+            }
             val tetaCtx = LocalContext.current
             TetaConnectionStatusPill(
                 compact = true,

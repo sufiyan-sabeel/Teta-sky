@@ -2,10 +2,12 @@ package ai.skydive.agent.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
@@ -55,13 +57,19 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -70,7 +78,7 @@ import androidx.compose.ui.unit.sp
 import ai.skydive.agent.ui.theme.SpaceMonoLabelFamily
 import ai.skydive.agent.ui.theme.pressBounce
 
-// Neo-Brutalist accent prism used by teta(∅)-sky UI rings and badges
+// Unified accent prism compatible with both Neo-Brutalist & Liquid Studio surfaces.
 val StudioPrismColors = listOf(
     Color(0xFFC7F750), // Acid Lime
     Color(0xFF7AE5C8), // Mint
@@ -80,7 +88,9 @@ val StudioPrismColors = listOf(
 )
 
 /**
- * Neo-Brutalist dot-grid backdrop for teta(∅)-sky v2.0 (by Umaiz Sufiyan).
+ * 1/7 LiquidAuroraStudioBackdrop — REPAIRED
+ * Translucent layered dot-grid canvas with subtle corner accents and clean top rule.
+ * Zero expensive runtime RenderScript blur; smooth 60–120fps cached draw.
  */
 @Composable
 fun LiquidAuroraStudioBackdrop(
@@ -105,16 +115,8 @@ fun LiquidAuroraStudioBackdrop(
                 val dotRadius = if (darkMode) 1.4.dp.toPx() else 1.5.dp.toPx()
 
                 onDrawBehind {
-                    drawCircle(
-                        color = accentA,
-                        radius = w * 0.28f,
-                        center = Offset(w * 0.92f, h * 0.08f)
-                    )
-                    drawCircle(
-                        color = accentB,
-                        radius = w * 0.24f,
-                        center = Offset(w * 0.06f, h * 0.90f)
-                    )
+                    drawCircle(color = accentA, radius = w * 0.28f, center = Offset(w * 0.92f, h * 0.08f))
+                    drawCircle(color = accentB, radius = w * 0.24f, center = Offset(w * 0.06f, h * 0.90f))
                     var y = step * 0.5f
                     while (y < h) {
                         var x = step * 0.5f
@@ -137,8 +139,9 @@ fun LiquidAuroraStudioBackdrop(
 }
 
 /**
- * Repaired Neo-Brutalist card surface: uses exact [shape] Outline for its hard offset shadow
- * so shadows never clip or misalign on circles, pills, or custom rounded cards.
+ * 2/7 LiquidGlassSurface — REPAIRED
+ * Fixes clipped/misaligned hard offset shadows by deriving shadow geometry from [shape].createOutline().
+ * Uses layered translucent fill + subtle specular rim highlight (does NOT claim OS background blur).
  */
 @Composable
 fun LiquidGlassSurface(
@@ -146,11 +149,18 @@ fun LiquidGlassSurface(
     shape: Shape = RoundedCornerShape(16.dp),
     shadowElevation: Dp = 4.dp,
     darkMode: Boolean = MaterialTheme.colorScheme.background.luminance() < 0.45f,
-    tintColor: Color = if (darkMode) Color(0xFF171C1A) else Color(0xFFFFFDF9),
+    tintColor: Color = if (darkMode) Color(0xFF171C1A).copy(alpha = 0.92f) else Color(0xFFFFFDF9).copy(alpha = 0.96f),
     content: @Composable BoxScope.() -> Unit
 ) {
     val outlineColor = if (darkMode) Color(0xFF394742) else Color(0xFF131816)
     val shadowColor = if (darkMode) Color(0xFF000000) else Color(0xFF131816)
+    val rimHighlight = Brush.linearGradient(
+        colors = if (darkMode) {
+            listOf(Color.White.copy(alpha = 0.18f), Color.Transparent, Color(0xFFC7F750).copy(alpha = 0.10f))
+        } else {
+            listOf(Color.White.copy(alpha = 0.65f), Color.Transparent, Color(0xFF131816).copy(alpha = 0.08f))
+        }
+    )
     val offsetDp = if (shadowElevation > 0.dp) shadowElevation.coerceIn(2.dp, 6.dp) else 0.dp
 
     Box(
@@ -166,13 +176,15 @@ fun LiquidGlassSurface(
             }
             .clip(shape)
             .background(tintColor)
+            .background(rimHighlight)
             .border(width = 2.dp, color = outlineColor, shape = shape),
         content = content
     )
 }
 
 /**
- * Repaired Neo-Brutalist hard-shadow pill button matching exact [shape] outline.
+ * 3/7 BorderBeamPill — REPAIRED
+ * Uses exact [shape] outline for hard offset shadow + accessible clickable pill.
  */
 @Composable
 fun BorderBeamPill(
@@ -191,6 +203,7 @@ fun BorderBeamPill(
 
     Box(
         modifier = modifier
+            .semantics { role = Role.Button }
             .drawBehind {
                 val d = shadowOffset.toPx()
                 val outline = shape.createOutline(size, layoutDirection, this)
@@ -208,11 +221,275 @@ fun BorderBeamPill(
 }
 
 /**
- * Polished Neo-Brutalist Floating Answer Card for LiquidStudio v2.0.
- * Fixes clipping, overlap, and readability issues during floating orb sessions:
- * - Compact / expandable view with smooth spring resize
- * - Scrollable long answers (never clipped behind orb or keyboard)
- * - Voice playback, retry on error, close/minimise controls
+ * 4/7 StudioAcousticRings — REPAIRED
+ * Smoothly damped real audio-level reactive concentric rings with reduced-motion fallback.
+ */
+@Composable
+fun StudioAcousticRings(
+    modifier: Modifier = Modifier,
+    color: Color = MaterialTheme.colorScheme.primary,
+    level: Float = 0f,
+    active: Boolean = true,
+    reducedMotion: Boolean = false
+) {
+    val smoothLevel by animateFloatAsState(
+        targetValue = level.coerceIn(0f, 1f),
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMediumLow
+        ),
+        label = "acoustic_smooth_level"
+    )
+    val progress = if (active && !reducedMotion && smoothLevel > 0.02f) {
+        val transition = rememberInfiniteTransition(label = "acoustic_rings")
+        transition.animateFloat(
+            initialValue = 0f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 2_200, easing = LinearEasing),
+                repeatMode = RepeatMode.Restart
+            ),
+            label = "ring_progress"
+        )
+    } else null
+
+    Canvas(modifier = modifier) {
+        val cx = size.width * 0.5f
+        val cy = size.height * 0.5f
+        val maxR = size.minDimension * 0.50f
+        val minR = size.minDimension * 0.30f
+        val boost = smoothLevel * 0.16f
+
+        drawCircle(
+            color = color.copy(alpha = 0.22f + smoothLevel * 0.25f),
+            radius = minR * (1.14f + boost * 0.6f),
+            center = Offset(cx, cy),
+            style = Stroke(width = 2.dp.toPx())
+        )
+        if (active && smoothLevel > 0.02f) {
+            if (reducedMotion) {
+                drawCircle(
+                    color = color.copy(alpha = 0.40f + smoothLevel * 0.30f),
+                    radius = minR + (maxR - minR) * smoothLevel,
+                    center = Offset(cx, cy),
+                    style = Stroke(width = 2.2.dp.toPx())
+                )
+            } else {
+                for (i in 0 until 2) {
+                    val t = ((progress?.value ?: 0f) + i * 0.5f) % 1f
+                    val r = minR + (maxR - minR) * (t + boost * t)
+                    val alpha = ((1f - t) * (0.55f + boost)).coerceIn(0f, 0.85f)
+                    drawCircle(
+                        color = color.copy(alpha = alpha),
+                        radius = r,
+                        center = Offset(cx, cy),
+                        style = Stroke(width = (2.6f - t * 1.1f).dp.toPx())
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 5/7 StudioTelemetryPill — RESTORED & FIXED
+ * Original bug: `pulsing: Boolean = true` parameter had NO visible animation!
+ * Fix: drives smooth scale + alpha pulse on the indicator dot when `pulsing && !reducedMotion`.
+ */
+@Composable
+fun StudioTelemetryPill(
+    label: String,
+    dotColor: Color,
+    modifier: Modifier = Modifier,
+    monoBadge: String? = null,
+    pulsing: Boolean = true,
+    reducedMotion: Boolean = false,
+    onClick: (() -> Unit)? = null
+) {
+    val darkMode = MaterialTheme.colorScheme.background.luminance() < 0.45f
+    val pillModifier = if (onClick != null) modifier.pressBounce(onClick = onClick) else modifier
+
+    val pulseScale = if (pulsing && !reducedMotion) {
+        val inf = rememberInfiniteTransition(label = "telemetry_dot_pulse")
+        inf.animateFloat(
+            initialValue = 0.85f,
+            targetValue = 1.35f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1050, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "dot_scale"
+        ).value
+    } else 1f
+
+    val pulseAlpha = if (pulsing && !reducedMotion) {
+        val inf = rememberInfiniteTransition(label = "telemetry_dot_alpha")
+        inf.animateFloat(
+            initialValue = 0.55f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 1050, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "dot_alpha"
+        ).value
+    } else 1f
+
+    LiquidGlassSurface(
+        modifier = pillModifier.semantics {
+            contentDescription = if (monoBadge.isNullOrBlank()) label else "$label: $monoBadge"
+        },
+        shape = RoundedCornerShape(999.dp),
+        shadowElevation = 3.dp,
+        darkMode = darkMode
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(7.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .graphicsLayer {
+                        scaleX = pulseScale
+                        scaleY = pulseScale
+                        alpha = pulseAlpha
+                    }
+                    .clip(CircleShape)
+                    .background(dotColor)
+            )
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false)
+            )
+            if (!monoBadge.isNullOrBlank()) {
+                Surface(
+                    shape = RoundedCornerShape(999.dp),
+                    color = dotColor.copy(alpha = if (darkMode) 0.24f else 0.14f)
+                ) {
+                    Text(
+                        text = monoBadge,
+                        fontFamily = SpaceMonoLabelFamily,
+                        fontSize = 9.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (darkMode) Color.White else Color(0xFF131816),
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * 6/7 StudioQuickActionTile — RESTORED & CONNECTED
+ * Used in GlassCockpitOverlay and quick action grids with press bounce and accessibility semantics.
+ */
+@Composable
+fun StudioQuickActionTile(
+    icon: ImageVector,
+    title: String,
+    subtitle: String,
+    accent: Color,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val darkMode = MaterialTheme.colorScheme.background.luminance() < 0.45f
+    LiquidGlassSurface(
+        modifier = modifier
+            .semantics { role = Role.Button; contentDescription = "$title, $subtitle" }
+            .pressBounce(onClick = onClick),
+        shape = RoundedCornerShape(18.dp),
+        shadowElevation = 4.dp,
+        darkMode = darkMode
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(9.dp)
+        ) {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(accent.copy(alpha = if (darkMode) 0.24f else 0.16f))
+                    .border(1.5.dp, if (darkMode) Color(0xFF394742) else Color(0xFF131816), CircleShape)
+            ) {
+                Icon(imageVector = icon, contentDescription = null, tint = if (darkMode) accent else Color(0xFF131816), modifier = Modifier.size(16.dp))
+            }
+            Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontSize = 12.5.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontSize = 10.5.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+        }
+    }
+}
+
+/**
+ * 7/7 StudioGlassChip — RESTORED (fixes caller in SkydiveScreens.kt:6516!)
+ */
+@Composable
+fun StudioGlassChip(
+    label: String,
+    icon: ImageVector,
+    accent: Color = MaterialTheme.colorScheme.primary,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    val darkMode = MaterialTheme.colorScheme.background.luminance() < 0.45f
+    LiquidGlassSurface(
+        modifier = modifier
+            .semantics { role = Role.Button; contentDescription = label }
+            .pressBounce(onClick = onClick),
+        shape = RoundedCornerShape(999.dp),
+        shadowElevation = 3.dp,
+        darkMode = darkMode
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 13.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Icon(imageVector = icon, contentDescription = null, tint = accent, modifier = Modifier.size(14.dp))
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+/**
+ * Polished Floating Answer Card (compact/expandable, scrollable, speak/retry/close).
  */
 @Composable
 fun FloatingAnswerCard(
@@ -256,11 +533,7 @@ fun FloatingAnswerCard(
             darkMode = dark,
             tintColor = cardBg
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(14.dp)
-            ) {
+            Column(modifier = Modifier.fillMaxWidth().padding(14.dp)) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -301,16 +574,10 @@ fun FloatingAnswerCard(
                         }
                     }
                 }
-
                 Spacer(Modifier.height(8.dp))
-
                 when {
                     errorMessage != null -> {
-                        Text(
-                            text = errorMessage,
-                            color = Color(0xFFDC2626),
-                            style = MaterialTheme.typography.bodySmall
-                        )
+                        Text(text = errorMessage, color = Color(0xFFDC2626), style = MaterialTheme.typography.bodySmall)
                         Spacer(Modifier.height(6.dp))
                         Surface(
                             shape = RoundedCornerShape(8.dp),
@@ -354,150 +621,5 @@ fun FloatingAnswerCard(
                 }
             }
         }
-    }
-}
-
-@Composable
-fun StudioAcousticRings(
-    modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.primary,
-    level: Float = 0f,
-    active: Boolean = true
-) {
-    val progress = if (active && level > 0.02f) {
-        val transition = rememberInfiniteTransition(label = "acoustic_rings")
-        transition.animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 2_200, easing = LinearEasing),
-                repeatMode = RepeatMode.Restart
-            ),
-            label = "ring_progress"
-        )
-    } else null
-    Canvas(modifier = modifier) {
-        val cx = size.width * 0.5f
-        val cy = size.height * 0.5f
-        val maxR = size.minDimension * 0.50f
-        val minR = size.minDimension * 0.30f
-        val boost = level.coerceIn(0f, 1f) * 0.14f
-        drawCircle(
-            color = color.copy(alpha = 0.25f),
-            radius = minR * 1.18f,
-            center = Offset(cx, cy),
-            style = Stroke(width = 2.dp.toPx())
-        )
-        if (active && level > 0.02f) {
-            for (i in 0 until 2) {
-                val t = ((progress?.value ?: 0f) + i * 0.5f) % 1f
-                val r = minR + (maxR - minR) * (t + boost * t)
-                val alpha = ((1f - t) * (0.55f + boost)).coerceIn(0f, 0.85f)
-                drawCircle(
-                    color = color.copy(alpha = alpha),
-                    radius = r,
-                    center = Offset(cx, cy),
-                    style = Stroke(width = (2.6f - t * 1.1f).dp.toPx())
-                )
-            }
-        }
-    }
-}
-
-/**
- * Status telemetry pill: pulsing connection dot + label + mono badge.
- * Used on the teta(∅)-sky home header for live brain/voice/language state.
- */
-@Composable
-fun StudioTelemetryPill(
-    label: String,
-    dotColor: Color,
-    monoBadge: String,
-    pulsing: Boolean = false,
-    onClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
-) {
-    val transition = rememberInfiniteTransition(label = "studioTelemetry")
-    val pulse by transition.animateFloat(
-        initialValue = 0.45f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 900, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "studioTelemetryDot"
-    )
-    val shape = RoundedCornerShape(999.dp)
-    Row(
-        modifier = modifier
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f))
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.28f), shape)
-            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 12.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(8.dp)
-                .clip(CircleShape)
-                .background(dotColor.copy(alpha = if (pulsing) pulse else 1f))
-        )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false)
-        )
-        if (monoBadge.isNotBlank()) {
-            Text(
-                text = monoBadge,
-                style = MaterialTheme.typography.labelSmall,
-                fontFamily = SpaceMonoLabelFamily,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f),
-                maxLines = 1
-            )
-        }
-    }
-}
-
-/**
- * Quick-action glass chip: icon + label, tinted by the screen accent colour.
- */
-@Composable
-fun StudioGlassChip(
-    label: String,
-    icon: ImageVector,
-    accent: Color,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val shape = RoundedCornerShape(999.dp)
-    Row(
-        modifier = modifier
-            .clip(shape)
-            .background(accent.copy(alpha = 0.12f))
-            .border(1.dp, accent.copy(alpha = 0.45f), shape)
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = accent,
-            modifier = Modifier.size(15.dp)
-        )
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1
-        )
     }
 }

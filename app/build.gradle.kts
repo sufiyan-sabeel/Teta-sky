@@ -13,8 +13,8 @@ android {
         applicationId = "com.umaizsufiyan.tetasky"
         minSdk = 26
         targetSdk = 36
-        versionCode = 72
-        versionName = "1.0.0"
+        versionCode = 73
+        versionName = "1.1.0"
         base.archivesName.set("teta-sky")
 
         testInstrumentationRunner = "ai.skydive.agent.DeviceProbe"
