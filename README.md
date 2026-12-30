@@ -1,16 +1,18 @@
 <div align="center">
 
-<img src="docs/DeepX-Jarvis-Thumbnail.png" alt="DeepX Jarvis v4.7.0" width="420" />
+<img src="docs/teta-sky-logo.png" alt="teta(∅)-sky logo" width="240" />
 
-# DeepX Jarvis (`v4.7.0`)
+# teta(∅)-sky
 
-**Live 3D Voice & Screen AI Companion for Android**
+**Your personal AI assistant & Android agent — voice, screen control and 3D companions**
 
 [![Platform](https://img.shields.io/badge/Android-8.0%2B%20(API%2026–36)-3DDC84?logo=android&logoColor=white)](#build-from-source)
-[![Version](https://img.shields.io/badge/Release-v4.7.0%20(build%2071)-8B5CF6)](#release-notes)
+[![Version](https://img.shields.io/badge/Release-v1.1.0%20(build%2076)-8B5CF6)](#release-notes)
 [![Tests](https://img.shields.io/badge/Unit%20Tests-325%2F325%20passed-16A34A)](#verification)
 
-Kotlin + Jetpack Compose native Android assistant (`ai.skydive.agent`) combining **real-time Gemini Live duplex voice**, **6 Blender Cycles 3D companions**, **universal zero-hardcoding voice screen control**, **on-device OCR/segmentation & LiteRT-LM support**, **SQLite WAL memory**, and a **local loopback MCP bridge**.
+Kotlin + Jetpack Compose native Android assistant (`com.umaizsufiyan.tetasky`, namespace `ai.skydive.agent`) combining **real-time Gemini Live duplex voice**, **6 Blender Cycles 3D companions**, **universal zero-hardcoding voice screen control**, **on-device OCR/segmentation & LiteRT-LM support**, **SQLite WAL memory**, and a **local loopback MCP bridge**.
+
+The launcher icon, the in-app `TetaLogoMark` (cockpit header + About screen) and the README logo all use the teta(∅)-sky cloud-∅ mark: `docs/teta-sky-logo.png`, `app/src/main/res/mipmap-*/ic_launcher_foreground.png` and `app/src/main/res/drawable-nodpi/ic_teta_logo.png`.
 
 </div>
 

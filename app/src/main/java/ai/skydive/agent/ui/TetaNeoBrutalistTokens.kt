@@ -1,12 +1,14 @@
 package ai.skydive.agent.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -25,10 +27,13 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import ai.skydive.agent.R
 import ai.skydive.agent.ui.theme.ManropeDisplayFamily
 import ai.skydive.agent.ui.theme.SpaceMonoLabelFamily
 
@@ -109,47 +114,31 @@ fun TetaLogoMark(
     showShadow: Boolean = true,
     modifier: Modifier = Modifier
 ) {
-    val bg = TetaPalette.AcidLime
+    val cream = TetaPalette.CanvasLight
     val ink = TetaPalette.Ink
-    val mint = TetaPalette.Mint
+    val corner = size * 0.24f
+    val shape = RoundedCornerShape(corner)
     Box(
         modifier = modifier
             .size(size)
             .let {
                 if (showShadow) it.neoBrutalistCard(
-                    fillColor = bg,
+                    fillColor = cream,
                     borderColor = ink,
                     shadowColor = TetaPalette.shadow(),
-                    cornerRadius = size * 0.24f,
+                    cornerRadius = corner,
                     borderWidth = 2.dp,
                     shadowOffset = 3.dp
-                ) else it.clip(RoundedCornerShape(size * 0.24f)).background(bg).border(2.dp, ink, RoundedCornerShape(size * 0.24f))
+                ) else it.clip(shape).background(cream).border(2.dp, ink, shape)
             },
         contentAlignment = Alignment.Center
     ) {
-        Canvas(modifier = Modifier.size(size * 0.62f)) {
-            val w = this.size.width
-            val h = this.size.height
-            val stroke = w * 0.14f
-            drawCircle(
-                color = ink,
-                radius = w * 0.34f,
-                center = Offset(w * 0.5f, h * 0.5f),
-                style = Stroke(width = stroke)
-            )
-            drawLine(
-                color = ink,
-                start = Offset(w * 0.18f, h * 0.82f),
-                end = Offset(w * 0.82f, h * 0.18f),
-                strokeWidth = stroke,
-                cap = StrokeCap.Square
-            )
-            drawCircle(
-                color = mint,
-                radius = w * 0.10f,
-                center = Offset(w * 0.80f, h * 0.22f)
-            )
-        }
+        Image(
+            painter = painterResource(R.drawable.ic_teta_logo),
+            contentDescription = "teta(∅)-sky logo",
+            contentScale = ContentScale.Fit,
+            modifier = Modifier.fillMaxSize().padding(size * 0.07f)
+        )
     }
 }
 

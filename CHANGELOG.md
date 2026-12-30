@@ -2,6 +2,8 @@
 
 ## v1.1.0 — DeepX Jarvis 4.7.0 base: Screen Control fixes, 4-permission setup, Update Checker & Teta Studio screens
 
+- **New logo**: teta(∅)-sky cloud-∅ mark replaces the old icon — adaptive launcher foreground (`mipmap-*/ic_launcher_foreground.png`) on a cream dot-grid background, in-app `TetaLogoMark` bitmap (`drawable-nodpi/ic_teta_logo.png`), `docs/teta-sky-logo.png` and the README header.
+
 - **Screen Control (Accessibility) fixes for Android 12–16**: `SkydiveAccessibilityService` exported + enabled in the sideload manifest, overlay auto-hidden while Android Settings is open, deep-links with `FLAG_ACTIVITY_CLEAR_TASK`, and a Restricted Settings auto-helper.
 - **Ultra-simple 4-permission setup**: Screen Control, Floating Overlay, Microphone, Notifications. Calling/SMS go through the system Dialer / Messages / pickers.
 - **Built-in Update Checker** (`AppUpdateChecker.kt`): startup "Update Available" dialog, Home banner and Settings → Check Updates.
