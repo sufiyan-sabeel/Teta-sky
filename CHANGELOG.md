@@ -2,6 +2,8 @@
 
 ## v1.1.0 — Crimson Focus Mode, Execution Guardian & Day Planner
 
+- **Crash fix (v1.1.0 re-release)**: the Crimson Focus voice pattern used a quantified lookahead (`(?=\s+mode)?`), which Android's ICU regex engine rejects with `PatternSyntaxException`. The pattern is now ICU-safe and the voice directive is wrapped in `runCatching`, so voice/chat replies no longer crash.
+
 - **Crimson Focus Mode (`CrimsonFocusEngine.kt`, `CrimsonIrisAndCockpitUi.kt`)**: mechanical crimson iris companion (`CrimsonMechanicalIris`), reasoning states (Idle / Listening / Thinking / Deep Reasoning / Speaking / Completed), persisted focus settings (`CrimsonFocusController`) and voice toggle (`CrimsonFocusVoice`, e.g. “crimson focus on/off” — also flips the Sharingan orb on).
 - **Execution Guardian (`ExecutionGuardian.kt`)**: risk classes (READ, REVERSIBLE, CONSEQUENTIAL, IRREVERSIBLE), verdicts (ALLOW, ASK_OWNER, DENY), action origins (OWNER, MODEL, EXTERNAL_UNTRUSTED), secret redaction, and an owner-controlled Emergency Stop / resume (`emergencyStop`, `resumeByOwner`).
 - **Provider registry (`ProviderRegistry` / `AiProviderSpec`)**: provider list with base URLs, API-key requirements, streaming and timeout metadata.

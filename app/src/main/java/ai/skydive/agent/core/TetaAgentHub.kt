@@ -121,7 +121,8 @@ object TetaAgentHub {
             _state.value = _state.value.copy(wakeDetected = true)
         }
 
-        ai.skydive.agent.focus.CrimsonFocusVoice.asked(text)?.let { enable ->
+        // Guarded: a bad voice-pattern must never crash the voice/chat reply path.
+        runCatching { ai.skydive.agent.focus.CrimsonFocusVoice.asked(text) }.getOrNull()?.let { enable ->
             ai.skydive.agent.focus.CrimsonFocusController.setManualActive(context, enable)
             setSharinganLevel(context, if (enable) 1 else 0)
             if (enable) setOrbHidden(context, false)

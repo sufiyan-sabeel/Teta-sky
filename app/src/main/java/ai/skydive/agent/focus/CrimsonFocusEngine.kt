@@ -48,7 +48,7 @@ data class CrimsonFocusState(
  */
 object CrimsonFocusVoice {
     private val eyeRegex = Regex(
-        """(?i)(?<!\w)(?:sh?[aeh]+r+[iey]+n+ ?g+[aeou]+n+\w*|sharing(?: ?gun| ?gan| on)(?=\s+mode)?|sh[ai]+ning? on(?=\s+mode)?|shall\s+i\s+gun(?:\s+mode)?|crimson\s+focus|deep\s+focus|(?:शा?|श्या|सा)रि?ी?[ंनँ]+्?ग[ाे]?न?\w*|शे?यरिंग ?ग[नण]|डीप\s+फोकस|क्रिमसन\s+फोकस)(?!\w)"""
+        """(?i)(?<!\w)(?:sh?[aeh]+r+[iey]+n+ ?g+[aeou]+n+\w*|sharing(?: ?gun| ?gan| on)|sh[ai]+ning? on|shall\s+i\s+gun(?:\s+mode)?|crimson\s+focus|deep\s+focus|(?:शा?|श्या|सा)रि?ी?[ंनँ]+्?ग[ाे]?न?\w*|शे?यरिंग ?ग[नण]|डीप\s+फोकस|क्रिमसन\s+फोकस)(?!\w)"""
     )
     private val wheelRegex = Regex(
         """(?i)(?<!\w)(?:m[aeu]+n+g[aeiy]* ?k+[yeio]+[aou]*\w*|magic ?(?:q|cue|kyo)\w*|म[ाैे]?[ंँन]?्?ग[ेीि]?ं? ?(?:क्?यू?ो?ों?|क्यु|की|को))(?!\w)"""
