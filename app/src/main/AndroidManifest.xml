@@ -133,7 +133,7 @@
             android:name="com.google.mlkit.vision.DEPENDENCIES"
             android:value="ocr,ocr_devanagari,subject_segment" />
 
-        <!-- Native Android Picture-in-Picture (PiP) Floating Companion + Share-to-teta(∅)-sky -->
+        <!-- Native Android Picture-in-Picture (PiP) Floating Companion + Share-to-Deepx -->
         <activity
             android:name=".MainActivity"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
@@ -161,10 +161,10 @@
             android:foregroundServiceType="specialUse|microphone">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Local loopback MCP Streamable HTTP bridge and persistent teta(∅)-sky voice assistant session" />
+                android:value="Local loopback MCP Streamable HTTP bridge and persistent Deepx voice assistant session" />
         </service>
 
-        <!-- 1-Tap Quick Settings Tile ('teta(∅)-sky') accessible from any app with zero special permissions -->
+        <!-- 1-Tap Quick Settings Tile ('Deepx') accessible from any app with zero special permissions -->
         <service
             android:name=".service.DeepDiveQuickTileService"
             android:exported="true"
@@ -188,6 +188,16 @@
             </intent-filter>
         </receiver>
 
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/teta_file_paths" />
+        </provider>
     </application>
 
 </manifest>

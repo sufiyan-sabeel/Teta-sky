@@ -402,7 +402,7 @@ fun Modifier.pressBounce(
 fun SkydiveTheme(
     themePreference: String = "system",
     paletteId: String = "winged_visor",
-    fontPresetId: String = "hud",
+    fontPresetId: String = "modern",
     darkTheme: Boolean = when (themePreference) {
         "dark" -> true
         "light" -> false

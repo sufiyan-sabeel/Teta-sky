@@ -558,7 +558,7 @@ object LocalModelManager {
                     instanceFollowRedirects = false
                     connectTimeout = 12_000
                     readTimeout = 30_000
-                    setRequestProperty("User-Agent", "teta(∅)-sky/3.27 (Android)")
+                    setRequestProperty("User-Agent", "Deepx/3.27 (Android)")
                     if (existing > 0L) {
                         setRequestProperty("Range", "bytes=$existing-")
                     }

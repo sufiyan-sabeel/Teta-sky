@@ -57,7 +57,7 @@ import javax.xml.parsers.DocumentBuilderFactory
  */
 object ParallelKnowledgeMatrix {
 
-    private const val UA = "teta(∅)-sky/4.0 (Android; ai.skydive.agent)"
+    private const val UA = "Deepx/4.0 (Android; ai.skydive.agent)"
     private const val REDDIT_UA = "android:ai.skydive.agent:v4.0"
     private const val MAX_BYTES = 700_000
     private const val CACHE_MAX = 64

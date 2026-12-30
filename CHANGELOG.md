@@ -1,26 +1,13 @@
 # Skydive Android Agent — Changelog
 
-## v1.1.0 — Crimson Focus Mode, Execution Guardian & Day Planner
+## v1.1.0 — DeepX Jarvis 4.7.0 base: Screen Control fixes, 4-permission setup, Update Checker & Teta Studio screens
 
-- **Crash fix (v1.1.0 re-release)**: the Crimson Focus voice pattern used a quantified lookahead (`(?=\s+mode)?`), which Android's ICU regex engine rejects with `PatternSyntaxException`. The pattern is now ICU-safe and the voice directive is wrapped in `runCatching`, so voice/chat replies no longer crash.
-
-- **Crimson Focus Mode (`CrimsonFocusEngine.kt`, `CrimsonIrisAndCockpitUi.kt`)**: mechanical crimson iris companion (`CrimsonMechanicalIris`), reasoning states (Idle / Listening / Thinking / Deep Reasoning / Speaking / Completed), persisted focus settings (`CrimsonFocusController`) and voice toggle (`CrimsonFocusVoice`, e.g. “crimson focus on/off” — also flips the Sharingan orb on).
-- **Execution Guardian (`ExecutionGuardian.kt`)**: risk classes (READ, REVERSIBLE, CONSEQUENTIAL, IRREVERSIBLE), verdicts (ALLOW, ASK_OWNER, DENY), action origins (OWNER, MODEL, EXTERNAL_UNTRUSTED), secret redaction, and an owner-controlled Emergency Stop / resume (`emergencyStop`, `resumeByOwner`).
-- **Provider registry (`ProviderRegistry` / `AiProviderSpec`)**: provider list with base URLs, API-key requirements, streaming and timeout metadata.
-- **Day Planner (`planning/DayPlannerEngine.kt`)**: persisted tasks with priority (High / Medium / Low), due dates, overdue detection, completion, delete and a generated daily briefing.
-- **Glass cockpit overlay (`GlassCockpitOverlay`)** and restored / fixed `StudioTelemetryPill` and `StudioGlassChip` in `LiquidStudioComponents.kt`.
-- **Tests**: `ItachiIntegrationTest` covering the Guardian, Crimson Focus and Day Planner logic.
-
-## v1.0.0 — teta(∅)-sky Agent Hub, Skills Center & Memory Vault
-
-- **Teta Agent Hub (`TetaAgentHub.kt`)**: unified Agent + wake word + Memory + Skill hub. Live `TetaConnectionState` banner (`Connected: Agent • Skill • Memory`), built-in skills (`TetaSkillEngine`) and persistent memory entries (`TetaMemoryEngine`).
-- **Wake word “teta”**: `teta`, `teta sky`, `theta`, `टेटा` (and `hey teta` etc.) wake the assistant in `JarvisPlan` and `SmartLocalBrain`, alongside the existing Jarvis/DeepX greetings.
-- **Voice-instant controls**: “sharingan on”, “mangekyo”, “sharingan off”, “hide orb”, “show orb” are handled instantly in `JarvisIdentity.reply` without an AI round-trip.
-- **Sharingan / Anime Orb (`TetaOrbAndSharinganUi.kt`)**: 3-Tomoe and Mangekyo Sharingan eye orb, anime orb avatars, `TetaConnectionStatusPill` and `TetaControlStrip` on the home cockpit; the orb and the floating overlay dock can be hidden and restored.
-- **Custom cursors (`SkydiveCursorView.kt`)**: Neo Lime, Sharingan Eye, Anime Kunai, Mecha Cross, Void-∅ Halo, Amber Orbit.
-- **New 3D companion presets**: Sharingan Eye, Kitsune-Bot, Cyber-Ninja, Mecha-Chibi, Void-∅ Sage; default UI font preset is now `hud`.
-- **Skills Center (`TetaSkillsCenter.kt`, `TetaV2Screens.kt`)**: registered skill definitions with enable/disable state, permission checks, execution handlers and history; 13 core skills plus Sharingan Focus and Anime Companions.
-- **Memory Vault (`TetaMemoryManager.kt`, `TetaV2Screens.kt`)**: SQLite-backed (`teta_memory_v2.db`) structured memory with 10 categories, importance, dedupe and a privacy guard for sensitive content.
+- **Screen Control (Accessibility) fixes for Android 12–16**: `SkydiveAccessibilityService` exported + enabled in the sideload manifest, overlay auto-hidden while Android Settings is open, deep-links with `FLAG_ACTIVITY_CLEAR_TASK`, and a Restricted Settings auto-helper.
+- **Ultra-simple 4-permission setup**: Screen Control, Floating Overlay, Microphone, Notifications. Calling/SMS go through the system Dialer / Messages / pickers.
+- **Built-in Update Checker** (`AppUpdateChecker.kt`): startup "Update Available" dialog, Home banner and Settings → Check Updates.
+- **New Teta screens**: Glass Cockpit (`TetaGlassCockpitUi`), Memory screen + graph (`TetaMemoryScreen`, `TetaMemoryGraphView`), Memory Vault (`TetaMemoryVault`), PDF Studio (`TetaPdfStudio`, `TetaPdfStudioScreen`), Game Center (`TetaGameCenterScreen`, `games/`), MCP manager (`TetaMcpManager`, `TetaMcpScreen`), Agent Workspace (`TetaAgentWorkspaceScreen`), About screen (`TetaAboutScreen`), rich media renderer, Neo-Brutalist tokens.
+- Restored/fixed `StudioTelemetryPill`, `StudioGlassChip`, `StudioQuickActionTile`, `StudioAcousticRings` in `LiquidStudioComponents.kt`.
+- Unit tests: `TetaSkySuiteTest`, `PermissionsAndUpdateTest` added.
 
 ## v3.0.0 — Jarvis Edition: Streaming Hybrid Brain, 3-Pass Visual Ink, Cross-Script EN/HI Grounding & Play-Store-Safe 64-Bit Build
 

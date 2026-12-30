@@ -46,7 +46,7 @@ object RichExplanationHub {
         SourceIllustration.fetchOgImageFromUrls(urls)
 
 
-    private const val USER_AGENT = "teta(∅)-sky/3.27 (Android; Personal Assistant)"
+    private const val USER_AGENT = "Deepx/3.27 (Android; Personal Assistant)"
     private const val CONNECT_TIMEOUT_MS = 3000
     private const val READ_TIMEOUT_MS = 4500
     private const val MAX_IMAGES = 4

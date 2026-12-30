@@ -66,7 +66,6 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -102,40 +101,40 @@ import ai.skydive.agent.voice.JarvisSessionState
 
 object WingedVisorTokens {
     // Core Logo Brand DNA
-    val MidnightSapphire = Color(0xFF131816)   // Squircle architectural base
-    val DeepCockpit = Color(0xFF0D1110)        // Mid-stage sapphire depth
-    val RoyalCobalt = Color(0xFFC7F750)        // Primary brand action & top squircle glow
-    val ElectricCobalt = Color(0xFF7AE5C8)     // Active borders & focus highlights
-    val FrostedSkyCyan = Color(0xFFC7F750)     // Winged glass refraction & visor pill optics
-    val SpecularIceRim = Color(0xFFFBB964)     // 1dp top-lit glass rim highlight
-    val ObsidianVisor = Color(0xFF0D1110)      // Visor capsule & true AMOLED dark canvas
-    val PearlRibbon = Color(0xFF131816)        // Outer wing crest & elevated light surface
+    val MidnightSapphire = Color(0xFF0F1D3D)   // Squircle architectural base
+    val DeepCockpit = Color(0xFF0B152E)        // Mid-stage sapphire depth
+    val RoyalCobalt = Color(0xFF2563EB)        // Primary brand action & top squircle glow
+    val ElectricCobalt = Color(0xFF3B82F6)     // Active borders & focus highlights
+    val FrostedSkyCyan = Color(0xFF38BDF8)     // Winged glass refraction & visor pill optics
+    val SpecularIceRim = Color(0xFFBAE6FD)     // 1dp top-lit glass rim highlight
+    val ObsidianVisor = Color(0xFF070B14)      // Visor capsule & true AMOLED dark canvas
+    val PearlRibbon = Color(0xFFFFFFFF)        // Outer wing crest & elevated light surface
 
     // Light / White Mode Surfaces (Crisp Pearl-Frost, 16.4:1 AAA Ink Contrast)
-    val LightCanvas = Color(0xFFF2EEE7)
-    val LightCard = Color(0xFFFFFDF9)
-    val LightElevatedChip = Color(0xFFE7E2D8)
-    val LightSubtleBorder = Color(0xFF131816)
-    val LightPrimaryInk = Color(0xFF131816)
-    val LightSecondaryInk = Color(0xFF38423D)
-    val LightMutedInk = Color(0xFF5A6560)
+    val LightCanvas = Color(0xFFF4F7FC)
+    val LightCard = Color(0xFFFFFFFF)
+    val LightElevatedChip = Color(0xFFEDF2FA)
+    val LightSubtleBorder = Color(0xFFE1E8F5)
+    val LightPrimaryInk = Color(0xFF0A1224)
+    val LightSecondaryInk = Color(0xFF475569)
+    val LightMutedInk = Color(0xFF64748B)
 
     // Dark / Obsidian-Sapphire Mode Surfaces
-    val DarkCanvas = Color(0xFF0D1110)
-    val DarkCard = Color(0xFF171C1A)
-    val DarkElevatedChip = Color(0xFF222A27)
-    val DarkSubtleBorder = Color(0xFF394742)
-    val DarkPrimaryInk = Color(0xFFF2EEE7)
-    val DarkSecondaryInk = Color(0xFFA7B3AE)
+    val DarkCanvas = Color(0xFF070B14)
+    val DarkCard = Color(0xFF0D1526)
+    val DarkElevatedChip = Color(0xFF13203B)
+    val DarkSubtleBorder = Color(0xFF1E2F52)
+    val DarkPrimaryInk = Color(0xFFF8FAFC)
+    val DarkSecondaryInk = Color(0xFF94A3B8)
 
     // 11-State Semantic JARVIS Voice & Safety Accents
-    val ListeningEmerald = Color(0xFF7AE5C8)
-    val ListeningAqua = Color(0xFF7AE5C8)
-    val SpeakingSkyCyan = Color(0xFFC7F750)
-    val ThinkingIris = Color(0xFFC4B5FD)
-    val ExecutingCobalt = Color(0xFFFBB964)
-    val HumanGateAmber = Color(0xFFFBB964)
-    val AlertCoral = Color(0xFFF87171)
+    val ListeningEmerald = Color(0xFF10B981)
+    val ListeningAqua = Color(0xFF34D399)
+    val SpeakingSkyCyan = Color(0xFF38BDF8)
+    val ThinkingIris = Color(0xFF818CF8)
+    val ExecutingCobalt = Color(0xFF60A5FA)
+    val HumanGateAmber = Color(0xFFF59E0B)
+    val AlertCoral = Color(0xFFEF4444)
 }
 
 /**
@@ -143,8 +142,8 @@ object WingedVisorTokens {
  */
 val WingedVisorPaletteSpec = SkydivePaletteSpec(
     id = "winged_visor",
-    label = "Neo-Brutalist",
-    swatchHex = 0xFFC7F750,
+    label = "Winged Visor",
+    swatchHex = 0xFF2563EB,
     glassTopRgb = Triple(15, 29, 61),
     glassMidRgb = Triple(11, 21, 46),
     glassBotRgb = Triple(7, 11, 20),
@@ -152,9 +151,9 @@ val WingedVisorPaletteSpec = SkydivePaletteSpec(
     light = lightColorScheme(
         primary = WingedVisorTokens.RoyalCobalt,
         onPrimary = WingedVisorTokens.PearlRibbon,
-        primaryContainer = Color(0xFFC7F750),
-        onPrimaryContainer = Color(0xFF131816),
-        secondary = Color(0xFF7AE5C8),
+        primaryContainer = Color(0xFFDBEAFE),
+        onPrimaryContainer = WingedVisorTokens.MidnightSapphire,
+        secondary = Color(0xFF0284C7),
         onSecondary = WingedVisorTokens.PearlRibbon,
         tertiary = WingedVisorTokens.ListeningEmerald,
         background = WingedVisorTokens.LightCanvas,
@@ -169,8 +168,8 @@ val WingedVisorPaletteSpec = SkydivePaletteSpec(
     dark = darkColorScheme(
         primary = WingedVisorTokens.FrostedSkyCyan,
         onPrimary = WingedVisorTokens.ObsidianVisor,
-        primaryContainer = Color(0xFF222A27),
-        onPrimaryContainer = Color(0xFFC7F750),
+        primaryContainer = WingedVisorTokens.MidnightSapphire,
+        onPrimaryContainer = Color(0xFFE0F2FE),
         secondary = WingedVisorTokens.ExecutingCobalt,
         onSecondary = WingedVisorTokens.ObsidianVisor,
         tertiary = WingedVisorTokens.ListeningAqua,
@@ -587,7 +586,7 @@ fun SkydiveTopBar(
 
             Column {
                 Text(
-                    text = "teta(∅)-sky",
+                    text = "Deepx",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground
@@ -656,32 +655,34 @@ fun WingedVisorCockpitHeroCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
         color = Color.Transparent,
-        border = BorderStroke(width = 2.5.dp, color = Color(0xFF131816)),
+        border = BorderStroke(
+            width = 1.dp,
+            brush = Brush.verticalGradient(
+                colors = listOf(
+                    WingedVisorTokens.SpecularIceRim.copy(alpha = 0.44f),
+                    WingedVisorTokens.RoyalCobalt.copy(alpha = 0.20f)
+                )
+            )
+        ),
         shadowElevation = 10.dp
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color(0xFF131816))
+                .background(
+                    Brush.radialGradient(
+                        colors = listOf(
+                            WingedVisorTokens.RoyalCobalt,
+                            Color(0xFF142B63),
+                            WingedVisorTokens.DeepCockpit
+                        ),
+                        center = Offset(720f, 120f),
+                        radius = 960f
+                    )
+                )
                 .padding(horizontal = 18.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            val tetaState by ai.skydive.agent.core.TetaAgentHub.state.collectAsState()
-            androidx.compose.runtime.LaunchedEffect(sessionState) {
-                val mapped = when (sessionState) {
-                    JarvisSessionState.LISTENING -> ai.skydive.agent.focus.CrimsonReasoningState.LISTENING
-                    JarvisSessionState.PROCESSING -> ai.skydive.agent.focus.CrimsonReasoningState.THINKING
-                    JarvisSessionState.SPEAKING -> ai.skydive.agent.focus.CrimsonReasoningState.SPEAKING
-                    JarvisSessionState.EXECUTING_TASK -> ai.skydive.agent.focus.CrimsonReasoningState.DEEP_REASONING
-                    else -> ai.skydive.agent.focus.CrimsonReasoningState.IDLE
-                }
-                ai.skydive.agent.focus.CrimsonFocusController.onReasoningStateChanged(mapped)
-            }
-            val tetaCtx = LocalContext.current
-            TetaConnectionStatusPill(
-                compact = true,
-                modifier = Modifier.padding(bottom = 8.dp)
-            )
             // Top Telemetry Strip
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -728,38 +729,11 @@ fun WingedVisorCockpitHeroCard(
 
             Spacer(modifier = Modifier.height(6.dp))
 
-            // Center Living Companion Stage (Sharingan Eye Orb OR WingedVisorEmblem / Anime Orb)
+            // Center Living Companion Stage (WingedVisorEmblem OR custom JarvisRobotCompanion)
             Box(
                 modifier = Modifier.pressBounce(onClick = onPrimarySessionAction),
                 contentAlignment = Alignment.Center
             ) {
-                if (tetaState.orbHidden) {
-                    Surface(
-                        shape = RoundedCornerShape(14.dp),
-                        color = Color(0xFFC7F750),
-                        border = BorderStroke(2.dp, Color(0xFF131816)),
-                        modifier = Modifier.pressBounce {
-                            ai.skydive.agent.core.TetaAgentHub.setOrbHidden(tetaCtx, false)
-                            ai.skydive.agent.overlay.OverlayService.setOrbHidden(false)
-                        }
-                    ) {
-                        Text(
-                            text = "ORB HIDDEN • TAP TO SHOW",
-                            color = Color(0xFF131816),
-                            fontSize = 11.sp,
-                            fontFamily = FontFamily.Monospace,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
-                        )
-                    }
-                } else if (tetaState.sharinganLevel > 0) {
-                    TetaSharinganEyeOrb(
-                        size = 148.dp,
-                        level = tetaState.sharinganLevel,
-                        audioLevel = audioLevel,
-                        onClick = { ai.skydive.agent.core.TetaAgentHub.cycleSharinganMode(tetaCtx) }
-                    )
-                } else 
                 if (customCenterStage != null) {
                     customCenterStage()
                 } else {
@@ -781,7 +755,7 @@ fun WingedVisorCockpitHeroCard(
             ) { captionText ->
                 Text(
                     text = captionText,
-                    color = Color(0xFFF2EEE7),
+                    color = Color(0xFFE0F2FE),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     maxLines = 2,
@@ -807,10 +781,9 @@ fun WingedVisorCockpitHeroCard(
                         .height(46.dp),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = Color(0xFFC7F750),
-                        contentColor = Color(0xFF131816)
+                        containerColor = WingedVisorTokens.PearlRibbon,
+                        contentColor = WingedVisorTokens.LightPrimaryInk
                     ),
-                    border = BorderStroke(2.dp, Color(0xFF0D1110)),
                     contentPadding = PaddingValues(horizontal = 12.dp)
                 ) {
                     Box(
@@ -824,7 +797,7 @@ fun WingedVisorCockpitHeroCard(
                     Spacer(modifier = Modifier.width(7.dp))
                     Text(
                         text = when {
-                            !sessionActive -> "Start teta(∅)-sky Session"
+                            !sessionActive -> "Start Deepx Session"
                             sessionState == JarvisSessionState.SPEAKING -> "Tap to Barge-In"
                             sessionState == JarvisSessionState.PROCESSING -> "Tap to Interrupt"
                             else -> "Session Live"
@@ -884,13 +857,6 @@ fun WingedVisorCockpitHeroCard(
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(12.dp))
-            TetaControlStrip(
-                onHideOrbChange = { hidden ->
-                    ai.skydive.agent.overlay.OverlayService.setOrbHidden(hidden)
-                }
-            )
-
         }
     }
 }
@@ -1001,7 +967,7 @@ fun QuickVoicePromptRow(
 }
 
 /**
- * Compact dual-pill creator connect strip linking straight to Umaiz Sufiyan's YouTube & teta(∅)-sky WhatsApp Channel.
+ * Compact dual-pill creator connect strip linking straight to Dipesh KYD's YouTube & WhatsApp Channel.
  */
 @Composable
 fun CreatorChannelsConnectStrip(
@@ -1062,7 +1028,7 @@ fun CreatorChannelsConnectStrip(
                         maxLines = 1
                     )
                     Text(
-                        text = "@Umaiz Sufiyan",
+                        text = "@Dipeshkyd",
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFFDC2626),
                         fontWeight = FontWeight.SemiBold,
@@ -1228,7 +1194,7 @@ fun WingedVisorLiveCallScreen(
         ) {
             Column {
                 Text(
-                    text = "TETA(∅)-SKY LIVE VOICE",
+                    text = "DEEPX LIVE VOICE",
                     color = WingedVisorTokens.FrostedSkyCyan,
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Bold,

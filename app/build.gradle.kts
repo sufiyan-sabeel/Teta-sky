@@ -13,7 +13,7 @@ android {
         applicationId = "com.umaizsufiyan.tetasky"
         minSdk = 26
         targetSdk = 36
-        versionCode = 74
+        versionCode = 75
         versionName = "1.1.0"
         base.archivesName.set("teta-sky")
 

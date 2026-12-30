@@ -70,34 +70,6 @@ class OverlayService : Service() {
         private const val NOTIFICATION_ID = 4102
         private const val DRAG_SLOP_PX = 12f
         @Volatile private var running = false
-        @Volatile private var activeInstance: java.lang.ref.WeakReference<OverlayService>? = null
-
-        fun setOrbHidden(hidden: Boolean) {
-            val svc = activeInstance?.get() ?: return
-            svc.rootDock?.post {
-                val dock = svc.rootDock ?: return@post
-                dock.animate().cancel()
-                if (hidden) {
-                    dock.animate()
-                        .alpha(0f)
-                        .scaleX(0.6f)
-                        .scaleY(0.6f)
-                        .setDuration(220L)
-                        .withEndAction { dock.visibility = android.view.View.GONE }
-                        .start()
-                } else {
-                    dock.visibility = android.view.View.VISIBLE
-                    dock.animate()
-                        .alpha(1f)
-                        .scaleX(1f)
-                        .scaleY(1f)
-                        .setDuration(260L)
-                        .setInterpolator(android.view.animation.OvershootInterpolator(1.25f))
-                        .start()
-                }
-            }
-        }
-
         fun ensureStarted(context: Context) {
             if (!running) start(context)
         }
@@ -147,7 +119,6 @@ class OverlayService : Service() {
         super.onCreate()
         ensureNotificationChannel()
         windowManager = getSystemService(Context.WINDOW_SERVICE) as? WindowManager
-        activeInstance = java.lang.ref.WeakReference(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -939,7 +910,7 @@ class OverlayService : Service() {
                     showFloatingToast("No readable text found on screen")
                 } else {
                     val cm = getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
-                    cm?.setPrimaryClip(ClipData.newPlainText("teta(∅)-sky OCR", res.text))
+                    cm?.setPrimaryClip(ClipData.newPlainText("Deepx OCR", res.text))
                     McpState.appendLog("Floating OCR copied ${res.text.length} chars")
                     showFloatingToast("Copied ${res.text.length} chars to clipboard!")
                 }
@@ -1099,7 +1070,7 @@ class OverlayService : Service() {
     private fun buildNotification(): Notification =
         NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_skydive_notif)
-            .setContentTitle("teta(∅)-sky Floating HUD")
+            .setContentTitle("Deepx Floating HUD")
             .setContentText("Quick OCR, Torch, Ad-Skip & 1-tap Stop button ready.")
             .setOngoing(true)
             .setSilent(true)
@@ -1112,7 +1083,7 @@ class OverlayService : Service() {
             val mgr = getSystemService(NotificationManager::class.java)
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "teta(∅)-sky Floating Helper",
+                "Deepx Floating Helper",
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
                 setSound(null, null)

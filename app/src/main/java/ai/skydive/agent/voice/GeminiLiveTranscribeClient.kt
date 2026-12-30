@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  *
  * Delivers:
  *  - Ultra-clear automatic multilingual detection (Hindi, Hinglish, Nepali, English, 80+ languages)
- *  - Custom vocabulary biasing (up to 1,000 proper nouns like "Ratan Tata", "teta(∅)-sky", "Jarvis")
+ *  - Custom vocabulary biasing (up to 1,000 proper nouns like "Ratan Tata", "Deepx", "Jarvis")
  *  - Real-time `interimInputTranscription` partial captions + finalized `inputTranscription` events
  *  - Seamless coexistence with `gemini-3.8-live` (screen + voice + actions) in the same Live API stack
  */
@@ -36,7 +36,7 @@ class GeminiLiveTranscribeClient(
         const val SAMPLE_RATE = 16_000
 
         val DEFAULT_CUSTOM_VOCAB = listOf(
-            "Jarvis", "teta(∅)-sky", "AntiGem", "Ratan Tata", "Tata Group",
+            "Jarvis", "Deepx", "AntiGem", "Ratan Tata", "Tata Group",
             "ISRO", "UPI", "WhatsApp", "YouTube", "Instagram", "Spotify",
             "Reddit", "Wikipedia", "Google AI Studio", "Gemini"
         )

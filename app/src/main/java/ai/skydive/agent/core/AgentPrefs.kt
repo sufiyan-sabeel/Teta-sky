@@ -86,7 +86,7 @@ object AgentPrefs {
     private const val KEY_YOUTUBE_CHANNEL_URL = "contact_youtube_channel_url"
     private const val KEY_WHATSAPP_CHANNEL_URL = "contact_whatsapp_channel_url"
 
-    const val DEFAULT_YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@Umaiz Sufiyan"
+    const val DEFAULT_YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@Dipeshkyd"
     const val DEFAULT_WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbDfNJMBFLgTu35hw72h"
     private const val KEY_JARVIS_CHARACTER = "jarvis_character" // "aero", "nova", "lumi", "pulse"
     private const val KEY_ON_DEVICE_MODEL_ID = "on_device_litertlm_model_id"
@@ -100,7 +100,7 @@ object AgentPrefs {
     private const val KEY_FONT_PRESET = "ui_font_preset" // "modern", "editorial", "studio", "hud"
 
     const val DEFAULT_COLOR_PALETTE = "winged_visor"
-    const val DEFAULT_FONT_PRESET = "hud"
+    const val DEFAULT_FONT_PRESET = "modern"
     val COLOR_PALETTE_IDS: Set<String> = setOf("winged_visor", "cobalt", "jade", "paper", "slate")
     val FONT_PRESET_IDS: Set<String> = setOf("modern", "editorial", "studio", "hud")
 
@@ -111,12 +111,7 @@ object AgentPrefs {
         Triple("aero", "Aero 3D", "Amber drone explorer"),
         Triple("nova", "Nova 3D", "Cat-ear porcelain pet"),
         Triple("lumi", "Lumi 3D", "Crystal astrolabe orb"),
-        Triple("pulse", "Pulse 3D", "Titanium hover mecha"),
-        Triple("sharingan", "Sharingan Eye", "Naruto 3-Tomoe / Mangekyo orb"),
-        Triple("kitsune_bot", "Kitsune-Bot", "Anime fox-ear cyber spirit orb"),
-        Triple("cyber_ninja", "Cyber-Ninja", "Shinobi halo robot orb"),
-        Triple("mecha_chibi", "Mecha-Chibi", "Horned mini-mecha anime orb"),
-        Triple("void_sage", "Void-∅ Sage", "teta(∅)-sky Acid Lime halo orb")
+        Triple("pulse", "Pulse 3D", "Titanium hover mecha")
     )
 
     const val LOOPBACK_HOST = "127.0.0.1"
@@ -165,34 +160,6 @@ object AgentPrefs {
     fun getPort(context: Context): Int {
         val saved = prefs(context).getInt(KEY_PORT, DEFAULT_PORT)
         return if (saved in 1024..65535) saved else DEFAULT_PORT
-    }
-
-    fun getCursorStyle(context: Context): String =
-        prefs(context).getString("teta_cursor_style", "neo_lime") ?: "neo_lime"
-
-    fun setCursorStyle(context: Context, styleId: String) {
-        prefs(context).edit().putString("teta_cursor_style", styleId.trim().lowercase()).apply()
-    }
-
-    fun getSharinganLevel(context: Context): Int =
-        prefs(context).getInt("teta_sharingan_level", 0).coerceIn(0, 2)
-
-    fun setSharinganLevel(context: Context, level: Int) {
-        prefs(context).edit().putInt("teta_sharingan_level", level.coerceIn(0, 2)).apply()
-    }
-
-    fun isOrbHidden(context: Context): Boolean =
-        prefs(context).getBoolean("teta_orb_hidden", false)
-
-    fun setOrbHidden(context: Context, hidden: Boolean) {
-        prefs(context).edit().putBoolean("teta_orb_hidden", hidden).apply()
-    }
-
-    fun isTetaWakeWordEnabled(context: Context): Boolean =
-        prefs(context).getBoolean("teta_wake_word_enabled", true)
-
-    fun setTetaWakeWordEnabled(context: Context, enabled: Boolean) {
-        prefs(context).edit().putBoolean("teta_wake_word_enabled", enabled).apply()
     }
 
     fun setPort(context: Context, port: Int) {

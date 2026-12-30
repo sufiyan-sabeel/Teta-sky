@@ -34,8 +34,8 @@ internal class SkydiveCursorView(context: Context) : FrameLayout(context) {
     )
 
     private val d = resources.displayMetrics.density
-    private val overshoot = OvershootInterpolator(1.35f)
-    private val decel = DecelerateInterpolator(1.75f)
+    private val overshoot = OvershootInterpolator(1.8f)
+    private val decel = DecelerateInterpolator(1.45f)
     private val idle = CursorIdle()
 
     private val pendingPoints = ArrayDeque<PendingPoint>(32)
@@ -67,23 +67,20 @@ internal class SkydiveCursorView(context: Context) : FrameLayout(context) {
             style = Paint.Style.STROKE
             strokeWidth = 5.2f * d
             strokeCap = Paint.Cap.ROUND
-            color = Color.parseColor("#66C7F750")
+            color = Color.parseColor("#5538BDF8")
         }
         private val corePen = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
-            strokeWidth = 2.6f * d
+            strokeWidth = 2.2f * d
             strokeCap = Paint.Cap.ROUND
-            color = Color.parseColor("#FFC7F750")
+            color = Color.parseColor("#CC38BDF8")
         }
 
         override fun onDraw(canvas: Canvas) {
             if (glideProgress >= 0.99f || !startX.isFinite() || !destX.isFinite()) return
             val fade = (1f - glideProgress).coerceIn(0f, 1f)
-            val styleAccent = Color.parseColor(ai.skydive.agent.core.TetaAgentHub.currentCursorStyle.value.accentHex)
-            glowPen.color = styleAccent
-            corePen.color = styleAccent
-            glowPen.alpha = (110 * fade).toInt()
-            corePen.alpha = (235 * fade).toInt()
+            glowPen.alpha = (95 * fade).toInt()
+            corePen.alpha = (220 * fade).toInt()
             trailPath.reset()
             val t0 = (glideProgress - 0.42f).coerceAtLeast(0f)
             val steps = 12
@@ -130,7 +127,7 @@ internal class SkydiveCursorView(context: Context) : FrameLayout(context) {
         }
         private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
-            color = Color.parseColor("#FFF2EEE7")
+            color = Color.parseColor("#F0F9FF")
         }
         private val corePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
@@ -138,86 +135,16 @@ internal class SkydiveCursorView(context: Context) : FrameLayout(context) {
         }
 
         override fun onDraw(canvas: Canvas) {
-            val style = ai.skydive.agent.core.TetaAgentHub.currentCursorStyle.value
-            val accent = Color.parseColor(style.accentHex)
-            val ink = Color.parseColor("#131816")
-            rimPaint.color = ink
-            rimPaint.strokeWidth = 2.4f * d
-            corePaint.color = accent
-            glowPaint.color = accent
-            glowPaint.alpha = 90
-
-            when (style) {
-                ai.skydive.agent.core.TetaCursorStyle.SHARINGAN -> {
-                    val cx = 14f * d
-                    val cy = 14f * d
-                    val r = 10f * d
-                    fillPaint.color = Color.parseColor("#DC2626")
-                    canvas.drawCircle(cx, cy, r, fillPaint)
-                    canvas.drawCircle(cx, cy, r, rimPaint)
-                    canvas.drawCircle(cx, cy, r * 0.56f, rimPaint)
-                    corePaint.color = ink
-                    canvas.drawCircle(cx, cy, r * 0.22f, corePaint)
-                    for (i in 0 until 3) {
-                        val a = Math.toRadians((i * 120 - 90).toDouble())
-                        val tx = cx + (r * 0.56f * kotlin.math.cos(a)).toFloat()
-                        val ty = cy + (r * 0.56f * kotlin.math.sin(a)).toFloat()
-                        canvas.drawCircle(tx, ty, 1.8f * d, corePaint)
-                    }
-                }
-                ai.skydive.agent.core.TetaCursorStyle.KUNAI -> {
-                    arrowPath.reset()
-                    arrowPath.moveTo(4f * d, 4f * d)
-                    arrowPath.lineTo(13f * d, 22f * d)
-                    arrowPath.lineTo(17f * d, 17f * d)
-                    arrowPath.lineTo(22f * d, 13f * d)
-                    arrowPath.close()
-                    fillPaint.color = Color.parseColor("#7AE5C8")
-                    canvas.drawPath(arrowPath, glowPaint)
-                    canvas.drawPath(arrowPath, fillPaint)
-                    canvas.drawPath(arrowPath, rimPaint)
-                    canvas.drawCircle(24f * d, 24f * d, 3.2f * d, rimPaint)
-                }
-                ai.skydive.agent.core.TetaCursorStyle.MECHA_CROSS -> {
-                    val cx = 14f * d
-                    val cy = 14f * d
-                    canvas.drawCircle(cx, cy, 9f * d, rimPaint)
-                    canvas.drawLine(cx, 2f * d, cx, 26f * d, rimPaint)
-                    canvas.drawLine(2f * d, cy, 26f * d, cy, rimPaint)
-                    canvas.drawCircle(cx, cy, 3.5f * d, corePaint)
-                }
-                ai.skydive.agent.core.TetaCursorStyle.VOID_HALO -> {
-                    val cx = 14f * d
-                    val cy = 14f * d
-                    fillPaint.color = Color.parseColor("#F2EEE7")
-                    canvas.drawCircle(cx, cy, 9.5f * d, fillPaint)
-                    canvas.drawCircle(cx, cy, 9.5f * d, rimPaint)
-                    canvas.drawLine(cx - 10f * d, cy + 10f * d, cx + 10f * d, cy - 10f * d, rimPaint)
-                }
-                ai.skydive.agent.core.TetaCursorStyle.AMBER_ORBIT -> {
-                    val cx = 13f * d
-                    val cy = 13f * d
-                    fillPaint.color = Color.parseColor("#FBB964")
-                    canvas.drawCircle(cx, cy, 7.5f * d, fillPaint)
-                    canvas.drawCircle(cx, cy, 7.5f * d, rimPaint)
-                    canvas.drawCircle(23f * d, 8f * d, 2.8f * d, corePaint)
-                    canvas.drawCircle(23f * d, 8f * d, 2.8f * d, rimPaint)
-                }
-                ai.skydive.agent.core.TetaCursorStyle.NEO_LIME -> {
-                    arrowPath.reset()
-                    arrowPath.moveTo(4f * d, 4f * d)
-                    arrowPath.lineTo(12f * d, 27f * d)
-                    arrowPath.lineTo(16.8f * d, 18f * d)
-                    arrowPath.lineTo(26f * d, 13.8f * d)
-                    arrowPath.close()
-                    fillPaint.color = Color.parseColor("#C7F750")
-                    canvas.drawPath(arrowPath, glowPaint)
-                    canvas.drawPath(arrowPath, rimPaint)
-                    canvas.drawPath(arrowPath, fillPaint)
-                    corePaint.color = ink
-                    canvas.drawCircle(14.5f * d, 14.8f * d, 2.2f * d, corePaint)
-                }
-            }
+            arrowPath.reset()
+            arrowPath.moveTo(4f * d, 4f * d)
+            arrowPath.lineTo(12f * d, 27f * d)
+            arrowPath.lineTo(16.8f * d, 18f * d)
+            arrowPath.lineTo(26f * d, 13.8f * d)
+            arrowPath.close()
+            canvas.drawPath(arrowPath, glowPaint)
+            canvas.drawPath(arrowPath, rimPaint)
+            canvas.drawPath(arrowPath, fillPaint)
+            canvas.drawCircle(15.2f * d, 15.8f * d, 2.2f * d, corePaint)
         }
     }
 
@@ -225,15 +152,15 @@ internal class SkydiveCursorView(context: Context) : FrameLayout(context) {
     private val calloutView = object : View(context) {
         private val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
-            color = Color.parseColor("#F2131816")
+            color = Color.parseColor("#DC06162A")
         }
         private val borderPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
             strokeWidth = 1.2f * d
-            color = Color.parseColor("#FFC7F750")
+            color = Color.parseColor("#D938BDF8")
         }
         private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#FFF2EEE7")
+            color = Color.parseColor("#F0F9FF")
             textSize = 11f * d
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
         }

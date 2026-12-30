@@ -46,7 +46,7 @@ object VisualKnowledge {
                 c.connectTimeout = 2600
                 c.readTimeout = if (body == null) 4500 else 8500
                 c.instanceFollowRedirects = false
-                c.setRequestProperty("User-Agent", "teta(∅)-sky/4.0 (Android; ai.skydive.agent)")
+                c.setRequestProperty("User-Agent", "Deepx/4.0 (Android; ai.skydive.agent)")
                 c.setRequestProperty("Accept", "application/json")
                 val curHost = runCatching { URI(current).host.orEmpty() }.getOrDefault("")
                 if (body != null) {

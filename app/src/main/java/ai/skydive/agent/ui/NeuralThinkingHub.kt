@@ -357,7 +357,7 @@ private fun NeuralHubDiagram(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Psychology,
-                        contentDescription = "teta(∅)-sky Brain",
+                        contentDescription = "Deepx Brain",
                         tint = Color.White,
                         modifier = Modifier.size(24.dp)
                     )

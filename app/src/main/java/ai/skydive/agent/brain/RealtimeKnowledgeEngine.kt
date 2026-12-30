@@ -346,7 +346,7 @@ object RealtimeKnowledgeEngine {
             requestMethod = "GET"
             connectTimeout = 3_000
             readTimeout = 4_500
-            setRequestProperty("User-Agent", "teta(∅)-sky/3.27 (Android)")
+            setRequestProperty("User-Agent", "Deepx/3.27 (Android)")
         }
         if (conn.responseCode !in 200..299) {
             conn.disconnect()
