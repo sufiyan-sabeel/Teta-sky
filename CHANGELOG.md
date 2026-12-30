@@ -1,13 +1,16 @@
 # Skydive Android Agent — Changelog
 
-## v1.0.0 — teta(∅)-sky Agent Hub: Wake Word, Skill Engine, Memory & Sharingan Orb
+## v1.0.0 — teta(∅)-sky Agent Hub, Skills Center & Memory Vault
 
-- **Teta Agent Hub (`TetaAgentHub.kt`)**: unified Agent + wake word + Memory + Skill hub. Live `TetaConnectionState` banner (`Connected: Agent • Skill • Memory`), 8 built-in skills (`TetaSkillEngine`), and persistent memory entries (`TetaMemoryEngine`).
-- **Wake word “teta”**: `teta`, `teta sky`, `theta`, `टेटा` (and `hey teta` etc.) now wake the assistant in `JarvisPlan` and `SmartLocalBrain`, alongside the existing Jarvis/DeepX greetings.
-- **Voice-instant controls**: say “sharingan on”, “mangekyo”, “sharingan off”, “hide orb”, “show orb” — handled instantly in `JarvisIdentity.reply` without a round-trip to the AI.
-- **Sharingan / Anime Orb (`TetaOrbAndSharinganUi.kt`)**: 3-Tomoe and Mangekyo Sharingan eye orb, anime orb avatars, `TetaConnectionStatusPill` and `TetaControlStrip` on the home cockpit; orb can be hidden and restored (also animates the floating overlay dock via `OverlayService.setOrbHidden`).
-- **Custom cursors (`SkydiveCursorView.kt`)**: Neo Lime, Sharingan Eye, Anime Kunai, Mecha Cross, Void-∅ Halo, Amber Orbit, selectable and persisted in `AgentPrefs`.
-- **New 3D companion presets**: Sharingan Eye, Kitsune-Bot, Cyber-Ninja, Mecha-Chibi, Void-∅ Sage. Default UI font preset is now `hud`.
+- **Teta Agent Hub (`TetaAgentHub.kt`)**: unified Agent + wake word + Memory + Skill hub. Live `TetaConnectionState` banner (`Connected: Agent • Skill • Memory`), built-in skills (`TetaSkillEngine`) and persistent memory entries (`TetaMemoryEngine`).
+- **Wake word “teta”**: `teta`, `teta sky`, `theta`, `टेटा` (and `hey teta` etc.) wake the assistant in `JarvisPlan` and `SmartLocalBrain`, alongside the existing Jarvis/DeepX greetings.
+- **Voice-instant controls**: “sharingan on”, “mangekyo”, “sharingan off”, “hide orb”, “show orb” are handled instantly in `JarvisIdentity.reply` without an AI round-trip.
+- **Sharingan / Anime Orb (`TetaOrbAndSharinganUi.kt`)**: 3-Tomoe and Mangekyo Sharingan eye orb, anime orb avatars, `TetaConnectionStatusPill` and `TetaControlStrip` on the home cockpit; the orb and the floating overlay dock can be hidden and restored.
+- **Custom cursors (`SkydiveCursorView.kt`)**: Neo Lime, Sharingan Eye, Anime Kunai, Mecha Cross, Void-∅ Halo, Amber Orbit.
+- **New 3D companion presets**: Sharingan Eye, Kitsune-Bot, Cyber-Ninja, Mecha-Chibi, Void-∅ Sage; default UI font preset is now `hud`.
+- **Skills Center (`TetaSkillsCenter.kt`, `TetaV2Screens.kt`)**: registered skill definitions with enable/disable state, permission checks, execution handlers and history; 13 core skills plus Sharingan Focus and Anime Companions.
+- **Memory Vault (`TetaMemoryManager.kt`, `TetaV2Screens.kt`)**: SQLite-backed (`teta_memory_v2.db`) structured memory with 10 categories, importance, dedupe and a privacy guard for sensitive content.
+- **Neo-Brutalist home cockpit**: reworked cockpit card styling (ink border, acid-lime actions, cream text) and an expandable floating answer card.
 
 ## v3.0.0 — Jarvis Edition: Streaming Hybrid Brain, 3-Pass Visual Ink, Cross-Script EN/HI Grounding & Play-Store-Safe 64-Bit Build
 

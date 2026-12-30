@@ -1,11 +1,18 @@
 package ai.skydive.agent.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -13,34 +20,54 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.ExpandLess
+import androidx.compose.material.icons.rounded.ExpandMore
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import ai.skydive.agent.ui.theme.SpaceMonoLabelFamily
 import ai.skydive.agent.ui.theme.pressBounce
 
 // Neo-Brutalist accent prism used by teta(∅)-sky UI rings and badges
@@ -53,8 +80,7 @@ val StudioPrismColors = listOf(
 )
 
 /**
- * Neo-Brutalist dot-grid backdrop for teta(∅)-sky (by Umaiz Sufiyan).
- * Preserves composable signature for drop-in compatibility across all screens.
+ * Neo-Brutalist dot-grid backdrop for teta(∅)-sky v2.0 (by Umaiz Sufiyan).
  */
 @Composable
 fun LiquidAuroraStudioBackdrop(
@@ -79,7 +105,6 @@ fun LiquidAuroraStudioBackdrop(
                 val dotRadius = if (darkMode) 1.4.dp.toPx() else 1.5.dp.toPx()
 
                 onDrawBehind {
-                    // Subtle geometric corner accents (editorial neo-brutalist color blocks)
                     drawCircle(
                         color = accentA,
                         radius = w * 0.28f,
@@ -90,8 +115,6 @@ fun LiquidAuroraStudioBackdrop(
                         radius = w * 0.24f,
                         center = Offset(w * 0.06f, h * 0.90f)
                     )
-
-                    // Crisp Neo-Brutalist dot grid
                     var y = step * 0.5f
                     while (y < h) {
                         var x = step * 0.5f
@@ -101,8 +124,6 @@ fun LiquidAuroraStudioBackdrop(
                         }
                         y += step
                     }
-
-                    // Minimal top hairline rule
                     drawLine(
                         color = borderAccent,
                         start = Offset(0f, 0f),
@@ -116,8 +137,8 @@ fun LiquidAuroraStudioBackdrop(
 }
 
 /**
- * Neo-Brutalist card surface with thick rounded outline and hard offset drop shadow (zero blur).
- * Preserves composable signature for drop-in compatibility across all screens.
+ * Repaired Neo-Brutalist card surface: uses exact [shape] Outline for its hard offset shadow
+ * so shadows never clip or misalign on circles, pills, or custom rounded cards.
  */
 @Composable
 fun LiquidGlassSurface(
@@ -130,19 +151,17 @@ fun LiquidGlassSurface(
 ) {
     val outlineColor = if (darkMode) Color(0xFF394742) else Color(0xFF131816)
     val shadowColor = if (darkMode) Color(0xFF000000) else Color(0xFF131816)
-    val offsetPx = if (shadowElevation > 0.dp) 4.dp else 0.dp
+    val offsetDp = if (shadowElevation > 0.dp) shadowElevation.coerceIn(2.dp, 6.dp) else 0.dp
 
     Box(
         modifier = modifier
             .drawBehind {
-                if (offsetPx > 0.dp) {
-                    val d = offsetPx.toPx()
-                    drawRoundRect(
-                        color = shadowColor,
-                        topLeft = Offset(d, d),
-                        size = size,
-                        cornerRadius = CornerRadius(16.dp.toPx())
-                    )
+                if (offsetDp > 0.dp) {
+                    val d = offsetDp.toPx()
+                    val outline = shape.createOutline(size, layoutDirection, this)
+                    translate(left = d, top = d) {
+                        drawOutline(outline = outline, color = shadowColor)
+                    }
                 }
             }
             .clip(shape)
@@ -153,7 +172,7 @@ fun LiquidGlassSurface(
 }
 
 /**
- * Neo-Brutalist hard-shadow pill button with thick ink border.
+ * Repaired Neo-Brutalist hard-shadow pill button matching exact [shape] outline.
  */
 @Composable
 fun BorderBeamPill(
@@ -174,13 +193,10 @@ fun BorderBeamPill(
         modifier = modifier
             .drawBehind {
                 val d = shadowOffset.toPx()
-                val cr = if (effectiveRadius >= 900.dp) size.height * 0.5f else effectiveRadius.toPx()
-                drawRoundRect(
-                    color = outlineColor,
-                    topLeft = Offset(d, d),
-                    size = size,
-                    cornerRadius = CornerRadius(cr)
-                )
+                val outline = shape.createOutline(size, layoutDirection, this)
+                translate(left = d, top = d) {
+                    drawOutline(outline = outline, color = outlineColor)
+                }
             }
             .clip(shape)
             .background(fillColor)
@@ -189,6 +205,156 @@ fun BorderBeamPill(
         contentAlignment = Alignment.Center,
         content = content
     )
+}
+
+/**
+ * Polished Neo-Brutalist Floating Answer Card for LiquidStudio v2.0.
+ * Fixes clipping, overlap, and readability issues during floating orb sessions:
+ * - Compact / expandable view with smooth spring resize
+ * - Scrollable long answers (never clipped behind orb or keyboard)
+ * - Voice playback, retry on error, close/minimise controls
+ */
+@Composable
+fun FloatingAnswerCard(
+    visible: Boolean,
+    title: String,
+    answerText: String,
+    isLoading: Boolean = false,
+    errorMessage: String? = null,
+    modifier: Modifier = Modifier,
+    onSpeak: () -> Unit = {},
+    onRetry: () -> Unit = {},
+    onDismiss: () -> Unit = {}
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.45f
+    val ink = if (dark) Color(0xFFF2EEE7) else Color(0xFF131816)
+    val cardBg = if (dark) Color(0xFF171C1A) else Color(0xFFFFFDF9)
+    val badgeBg = when {
+        errorMessage != null -> Color(0xFFF87171)
+        isLoading -> Color(0xFFFBB964)
+        else -> Color(0xFFC7F750)
+    }
+
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(tween(180)),
+        exit = fadeOut(tween(140)),
+        modifier = modifier
+    ) {
+        LiquidGlassSurface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .animateContentSize(
+                    animationSpec = spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessMediumLow
+                    )
+                ),
+            shape = RoundedCornerShape(16.dp),
+            shadowElevation = 4.dp,
+            darkMode = dark,
+            tintColor = cardBg
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(14.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Surface(
+                        shape = RoundedCornerShape(8.dp),
+                        color = badgeBg,
+                        border = BorderStroke(1.5.dp, Color(0xFF131816))
+                    ) {
+                        Text(
+                            text = when {
+                                errorMessage != null -> "ERROR"
+                                isLoading -> "THINKING"
+                                else -> title.uppercase()
+                            },
+                            fontFamily = SpaceMonoLabelFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 10.sp,
+                            color = Color(0xFF131816),
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        )
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(onClick = onSpeak, modifier = Modifier.size(30.dp)) {
+                            Icon(Icons.Rounded.VolumeUp, contentDescription = "Speak answer", tint = ink, modifier = Modifier.size(18.dp))
+                        }
+                        IconButton(onClick = { expanded = !expanded }, modifier = Modifier.size(30.dp)) {
+                            Icon(
+                                if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                                contentDescription = if (expanded) "Collapse" else "Expand",
+                                tint = ink,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                        IconButton(onClick = onDismiss, modifier = Modifier.size(30.dp)) {
+                            Icon(Icons.Rounded.Close, contentDescription = "Close answer", tint = ink, modifier = Modifier.size(18.dp))
+                        }
+                    }
+                }
+
+                Spacer(Modifier.height(8.dp))
+
+                when {
+                    errorMessage != null -> {
+                        Text(
+                            text = errorMessage,
+                            color = Color(0xFFDC2626),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = Color(0xFFC7F750),
+                            border = BorderStroke(1.5.dp, Color(0xFF131816)),
+                            modifier = Modifier.clickable(onClick = onRetry)
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Icon(Icons.Rounded.Refresh, contentDescription = null, tint = Color(0xFF131816), modifier = Modifier.size(14.dp))
+                                Text("Retry", fontFamily = SpaceMonoLabelFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = Color(0xFF131816))
+                            }
+                        }
+                    }
+                    isLoading -> {
+                        Text(
+                            text = "Connected to Agent, Skill & Memory — generating response...",
+                            color = ink.copy(alpha = 0.85f),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                    else -> {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = if (expanded) 340.dp else 120.dp)
+                                .verticalScroll(rememberScrollState())
+                        ) {
+                            Text(
+                                text = answerText,
+                                color = ink,
+                                style = MaterialTheme.typography.bodyMedium,
+                                maxLines = if (expanded) Int.MAX_VALUE else 5,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -290,7 +456,7 @@ fun StudioTelemetryPill(
             Text(
                 text = monoBadge,
                 style = MaterialTheme.typography.labelSmall,
-                fontFamily = FontFamily.Monospace,
+                fontFamily = SpaceMonoLabelFamily,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f),
                 maxLines = 1

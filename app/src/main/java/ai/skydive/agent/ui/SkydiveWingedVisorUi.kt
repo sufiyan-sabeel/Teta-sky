@@ -656,31 +656,13 @@ fun WingedVisorCockpitHeroCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(28.dp),
         color = Color.Transparent,
-        border = BorderStroke(
-            width = 1.dp,
-            brush = Brush.verticalGradient(
-                colors = listOf(
-                    WingedVisorTokens.SpecularIceRim.copy(alpha = 0.44f),
-                    WingedVisorTokens.RoyalCobalt.copy(alpha = 0.20f)
-                )
-            )
-        ),
+        border = BorderStroke(width = 2.5.dp, color = Color(0xFF131816)),
         shadowElevation = 10.dp
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(
-                    Brush.radialGradient(
-                        colors = listOf(
-                            WingedVisorTokens.RoyalCobalt,
-                            Color(0xFF142B63),
-                            WingedVisorTokens.DeepCockpit
-                        ),
-                        center = Offset(720f, 120f),
-                        radius = 960f
-                    )
-                )
+                .background(Color(0xFF131816))
                 .padding(horizontal = 18.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -789,7 +771,7 @@ fun WingedVisorCockpitHeroCard(
             ) { captionText ->
                 Text(
                     text = captionText,
-                    color = Color(0xFFE0F2FE),
+                    color = Color(0xFFF2EEE7),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     maxLines = 2,
@@ -815,9 +797,10 @@ fun WingedVisorCockpitHeroCard(
                         .height(46.dp),
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
-                        containerColor = WingedVisorTokens.PearlRibbon,
-                        contentColor = WingedVisorTokens.LightPrimaryInk
+                        containerColor = Color(0xFFC7F750),
+                        contentColor = Color(0xFF131816)
                     ),
+                    border = BorderStroke(2.dp, Color(0xFF0D1110)),
                     contentPadding = PaddingValues(horizontal = 12.dp)
                 ) {
                     Box(
@@ -891,6 +874,13 @@ fun WingedVisorCockpitHeroCard(
                     }
                 }
             }
+            Spacer(modifier = Modifier.height(12.dp))
+            TetaControlStrip(
+                onHideOrbChange = { hidden ->
+                    ai.skydive.agent.overlay.OverlayService.setOrbHidden(hidden)
+                }
+            )
+
         }
     }
 }
