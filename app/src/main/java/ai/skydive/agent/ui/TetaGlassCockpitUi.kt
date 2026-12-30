@@ -368,6 +368,7 @@ private fun VoiceActivityBar(
     onClick: () -> Unit
 ) {
     val dark = TetaPalette.isDark()
+    val waveBarColor = if (active) TetaPalette.AcidLime else TetaPalette.muted().copy(alpha = 0.55f)
     val phase by rememberInfiniteTransition(label = "voice_wave").animateFloat(
         initialValue = 0f,
         targetValue = 6.28318f,
@@ -418,7 +419,7 @@ private fun VoiceActivityBar(
                 val h = (size.height * (0.18f + wave * amp * 0.82f)).coerceIn(3f, size.height)
                 val x = i * (barW + gap)
                 drawRoundRect(
-                    color = if (active) TetaPalette.AcidLime else TetaPalette.muted().copy(alpha = 0.55f),
+                    color = waveBarColor,
                     topLeft = Offset(x, midY - h / 2f),
                     size = Size(barW, h),
                     cornerRadius = CornerRadius(barW / 2f, barW / 2f)
