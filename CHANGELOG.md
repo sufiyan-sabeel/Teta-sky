@@ -1,16 +1,5 @@
 # Skydive Android Agent — Changelog
 
-## v1.1.0 — DeepX Jarvis 4.7.0 base: Screen Control fixes, 4-permission setup, Update Checker & Teta Studio screens
-
-- **New logo**: teta(∅)-sky cloud-∅ mark replaces the old icon — adaptive launcher foreground (`mipmap-*/ic_launcher_foreground.png`) on a cream dot-grid background, in-app `TetaLogoMark` bitmap (`drawable-nodpi/ic_teta_logo.png`), `docs/teta-sky-logo.png` and the README header.
-
-- **Screen Control (Accessibility) fixes for Android 12–16**: `SkydiveAccessibilityService` exported + enabled in the sideload manifest, overlay auto-hidden while Android Settings is open, deep-links with `FLAG_ACTIVITY_CLEAR_TASK`, and a Restricted Settings auto-helper.
-- **Ultra-simple 4-permission setup**: Screen Control, Floating Overlay, Microphone, Notifications. Calling/SMS go through the system Dialer / Messages / pickers.
-- **Built-in Update Checker** (`AppUpdateChecker.kt`): startup "Update Available" dialog, Home banner and Settings → Check Updates.
-- **New Teta screens**: Glass Cockpit (`TetaGlassCockpitUi`), Memory screen + graph (`TetaMemoryScreen`, `TetaMemoryGraphView`), Memory Vault (`TetaMemoryVault`), PDF Studio (`TetaPdfStudio`, `TetaPdfStudioScreen`), Game Center (`TetaGameCenterScreen`, `games/`), MCP manager (`TetaMcpManager`, `TetaMcpScreen`), Agent Workspace (`TetaAgentWorkspaceScreen`), About screen (`TetaAboutScreen`), rich media renderer, Neo-Brutalist tokens.
-- Restored/fixed `StudioTelemetryPill`, `StudioGlassChip`, `StudioQuickActionTile`, `StudioAcousticRings` in `LiquidStudioComponents.kt`.
-- Unit tests: `TetaSkySuiteTest`, `PermissionsAndUpdateTest` added.
-
 ## v3.0.0 — Jarvis Edition: Streaming Hybrid Brain, 3-Pass Visual Ink, Cross-Script EN/HI Grounding & Play-Store-Safe 64-Bit Build
 
 ### Backend Architecture Upgrades

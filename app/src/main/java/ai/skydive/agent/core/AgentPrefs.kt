@@ -86,7 +86,7 @@ object AgentPrefs {
     private const val KEY_YOUTUBE_CHANNEL_URL = "contact_youtube_channel_url"
     private const val KEY_WHATSAPP_CHANNEL_URL = "contact_whatsapp_channel_url"
 
-    const val DEFAULT_YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@Dipeshkyd"
+    const val DEFAULT_YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@Umaiz Sufiyan"
     const val DEFAULT_WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VbDfNJMBFLgTu35hw72h"
     private const val KEY_JARVIS_CHARACTER = "jarvis_character" // "aero", "nova", "lumi", "pulse"
     private const val KEY_ON_DEVICE_MODEL_ID = "on_device_litertlm_model_id"

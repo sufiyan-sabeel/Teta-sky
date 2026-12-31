@@ -101,40 +101,40 @@ import ai.skydive.agent.voice.JarvisSessionState
 
 object WingedVisorTokens {
     // Core Logo Brand DNA
-    val MidnightSapphire = Color(0xFF0F1D3D)   // Squircle architectural base
-    val DeepCockpit = Color(0xFF0B152E)        // Mid-stage sapphire depth
-    val RoyalCobalt = Color(0xFF2563EB)        // Primary brand action & top squircle glow
-    val ElectricCobalt = Color(0xFF3B82F6)     // Active borders & focus highlights
-    val FrostedSkyCyan = Color(0xFF38BDF8)     // Winged glass refraction & visor pill optics
-    val SpecularIceRim = Color(0xFFBAE6FD)     // 1dp top-lit glass rim highlight
-    val ObsidianVisor = Color(0xFF070B14)      // Visor capsule & true AMOLED dark canvas
-    val PearlRibbon = Color(0xFFFFFFFF)        // Outer wing crest & elevated light surface
+    val MidnightSapphire = Color(0xFF131816)   // Squircle architectural base
+    val DeepCockpit = Color(0xFF0D1110)        // Mid-stage sapphire depth
+    val RoyalCobalt = Color(0xFFC7F750)        // Primary brand action & top squircle glow
+    val ElectricCobalt = Color(0xFF7AE5C8)     // Active borders & focus highlights
+    val FrostedSkyCyan = Color(0xFFC7F750)     // Winged glass refraction & visor pill optics
+    val SpecularIceRim = Color(0xFFFBB964)     // 1dp top-lit glass rim highlight
+    val ObsidianVisor = Color(0xFF0D1110)      // Visor capsule & true AMOLED dark canvas
+    val PearlRibbon = Color(0xFF131816)        // Outer wing crest & elevated light surface
 
     // Light / White Mode Surfaces (Crisp Pearl-Frost, 16.4:1 AAA Ink Contrast)
-    val LightCanvas = Color(0xFFF4F7FC)
-    val LightCard = Color(0xFFFFFFFF)
-    val LightElevatedChip = Color(0xFFEDF2FA)
-    val LightSubtleBorder = Color(0xFFE1E8F5)
-    val LightPrimaryInk = Color(0xFF0A1224)
-    val LightSecondaryInk = Color(0xFF475569)
-    val LightMutedInk = Color(0xFF64748B)
+    val LightCanvas = Color(0xFFF2EEE7)
+    val LightCard = Color(0xFFFFFDF9)
+    val LightElevatedChip = Color(0xFFE7E2D8)
+    val LightSubtleBorder = Color(0xFF131816)
+    val LightPrimaryInk = Color(0xFF131816)
+    val LightSecondaryInk = Color(0xFF38423D)
+    val LightMutedInk = Color(0xFF5A6560)
 
     // Dark / Obsidian-Sapphire Mode Surfaces
-    val DarkCanvas = Color(0xFF070B14)
-    val DarkCard = Color(0xFF0D1526)
-    val DarkElevatedChip = Color(0xFF13203B)
-    val DarkSubtleBorder = Color(0xFF1E2F52)
-    val DarkPrimaryInk = Color(0xFFF8FAFC)
-    val DarkSecondaryInk = Color(0xFF94A3B8)
+    val DarkCanvas = Color(0xFF0D1110)
+    val DarkCard = Color(0xFF171C1A)
+    val DarkElevatedChip = Color(0xFF222A27)
+    val DarkSubtleBorder = Color(0xFF394742)
+    val DarkPrimaryInk = Color(0xFFF2EEE7)
+    val DarkSecondaryInk = Color(0xFFA7B3AE)
 
     // 11-State Semantic JARVIS Voice & Safety Accents
-    val ListeningEmerald = Color(0xFF10B981)
-    val ListeningAqua = Color(0xFF34D399)
-    val SpeakingSkyCyan = Color(0xFF38BDF8)
-    val ThinkingIris = Color(0xFF818CF8)
-    val ExecutingCobalt = Color(0xFF60A5FA)
-    val HumanGateAmber = Color(0xFFF59E0B)
-    val AlertCoral = Color(0xFFEF4444)
+    val ListeningEmerald = Color(0xFF7AE5C8)
+    val ListeningAqua = Color(0xFF7AE5C8)
+    val SpeakingSkyCyan = Color(0xFFC7F750)
+    val ThinkingIris = Color(0xFFC4B5FD)
+    val ExecutingCobalt = Color(0xFFFBB964)
+    val HumanGateAmber = Color(0xFFFBB964)
+    val AlertCoral = Color(0xFFF87171)
 }
 
 /**
@@ -142,8 +142,8 @@ object WingedVisorTokens {
  */
 val WingedVisorPaletteSpec = SkydivePaletteSpec(
     id = "winged_visor",
-    label = "Winged Visor",
-    swatchHex = 0xFF2563EB,
+    label = "Neo-Brutalist",
+    swatchHex = 0xFFC7F750,
     glassTopRgb = Triple(15, 29, 61),
     glassMidRgb = Triple(11, 21, 46),
     glassBotRgb = Triple(7, 11, 20),
@@ -151,9 +151,9 @@ val WingedVisorPaletteSpec = SkydivePaletteSpec(
     light = lightColorScheme(
         primary = WingedVisorTokens.RoyalCobalt,
         onPrimary = WingedVisorTokens.PearlRibbon,
-        primaryContainer = Color(0xFFDBEAFE),
-        onPrimaryContainer = WingedVisorTokens.MidnightSapphire,
-        secondary = Color(0xFF0284C7),
+        primaryContainer = Color(0xFFC7F750),
+        onPrimaryContainer = Color(0xFF131816),
+        secondary = Color(0xFF7AE5C8),
         onSecondary = WingedVisorTokens.PearlRibbon,
         tertiary = WingedVisorTokens.ListeningEmerald,
         background = WingedVisorTokens.LightCanvas,
@@ -168,8 +168,8 @@ val WingedVisorPaletteSpec = SkydivePaletteSpec(
     dark = darkColorScheme(
         primary = WingedVisorTokens.FrostedSkyCyan,
         onPrimary = WingedVisorTokens.ObsidianVisor,
-        primaryContainer = WingedVisorTokens.MidnightSapphire,
-        onPrimaryContainer = Color(0xFFE0F2FE),
+        primaryContainer = Color(0xFF222A27),
+        onPrimaryContainer = Color(0xFFC7F750),
         secondary = WingedVisorTokens.ExecutingCobalt,
         onSecondary = WingedVisorTokens.ObsidianVisor,
         tertiary = WingedVisorTokens.ListeningAqua,
@@ -586,7 +586,7 @@ fun SkydiveTopBar(
 
             Column {
                 Text(
-                    text = "Deepx",
+                    text = "teta(∅)-sky",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground
@@ -797,7 +797,7 @@ fun WingedVisorCockpitHeroCard(
                     Spacer(modifier = Modifier.width(7.dp))
                     Text(
                         text = when {
-                            !sessionActive -> "Start Deepx Session"
+                            !sessionActive -> "Start teta(∅)-sky Session"
                             sessionState == JarvisSessionState.SPEAKING -> "Tap to Barge-In"
                             sessionState == JarvisSessionState.PROCESSING -> "Tap to Interrupt"
                             else -> "Session Live"
@@ -967,7 +967,7 @@ fun QuickVoicePromptRow(
 }
 
 /**
- * Compact dual-pill creator connect strip linking straight to Dipesh KYD's YouTube & WhatsApp Channel.
+ * Compact dual-pill creator connect strip linking straight to Umaiz Sufiyan's YouTube & teta(∅)-sky WhatsApp Channel.
  */
 @Composable
 fun CreatorChannelsConnectStrip(
@@ -1028,7 +1028,7 @@ fun CreatorChannelsConnectStrip(
                         maxLines = 1
                     )
                     Text(
-                        text = "@Dipeshkyd",
+                        text = "@Umaiz Sufiyan",
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFFDC2626),
                         fontWeight = FontWeight.SemiBold,
@@ -1194,7 +1194,7 @@ fun WingedVisorLiveCallScreen(
         ) {
             Column {
                 Text(
-                    text = "DEEPX LIVE VOICE",
+                    text = "TETA(∅)-SKY LIVE VOICE",
                     color = WingedVisorTokens.FrostedSkyCyan,
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Bold,

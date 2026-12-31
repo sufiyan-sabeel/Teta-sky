@@ -8,12 +8,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
-import android.os.Bundle
 import android.os.Environment
 import android.provider.Settings
 import androidx.core.content.ContextCompat
 import ai.skydive.agent.accessibility.SkydiveAccessibilityService
-import ai.skydive.agent.overlay.OverlayService
 import ai.skydive.agent.service.SkydiveNotificationService
 
 data class SkydivePermissionsState(
@@ -48,7 +46,7 @@ data class SkydivePermissionsState(
         get() = buildList {
             if (ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL) {
                 if (!screenControl) add("Screen Control")
-                if (!floatingHelper) add("Floating Overlay")
+                if (!floatingHelper) add("Floating Helper")
             }
             if (!microphone) add("Microphone")
         }
@@ -56,11 +54,8 @@ data class SkydivePermissionsState(
 
 object PermissionChecker {
 
-    private const val EXTRA_FRAGMENT_ARG_KEY = ":settings:fragment_args_key"
-    private const val EXTRA_SHOW_FRAGMENT_ARGS = ":settings:show_fragment_args"
-
     fun checkAll(context: Context): SkydivePermissionsState = SkydivePermissionsState(
-        allFilesAndMedia = false,
+        allFilesAndMedia = ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL && hasAllFilesOrMedia(context),
         screenControl = ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL && isAccessibilityEnabled(context),
         floatingHelper = ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL && Settings.canDrawOverlays(context),
         microphone = hasPermission(context, Manifest.permission.RECORD_AUDIO),
@@ -69,12 +64,12 @@ object PermissionChecker {
         } else {
             true
         },
-        contacts = false,
-        callPhone = false,
-        writeSettings = false,
-        dndPolicy = false,
-        sendSms = false,
-        notificationReader = false,
+        contacts = ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL && hasPermission(context, Manifest.permission.READ_CONTACTS),
+        callPhone = ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL && hasPermission(context, Manifest.permission.CALL_PHONE),
+        writeSettings = ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL && Settings.System.canWrite(context),
+        dndPolicy = ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL && isDndPolicyGranted(context),
+        sendSms = ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL && hasPermission(context, Manifest.permission.SEND_SMS),
+        notificationReader = ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL && SkydiveNotificationService.isEnabled(context),
         batteryUnrestricted = isIgnoringBatteryOptimizations(context)
     )
 
@@ -119,29 +114,6 @@ object PermissionChecker {
     fun hasPermission(context: Context, permission: String): Boolean =
         ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
 
-    /**
-     * Suspends Deepx's floating overlay before opening sensitive system Settings screens so Android's
-     * tapjacking protection ("an app is obscuring a permission request") never blocks the
-     * Accessibility switch or App Info restricted-settings menu.
-     */
-    fun pauseOverlayForSystemSettings(context: Context) {
-        if (ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL) {
-            OverlayService.stop(context.applicationContext)
-        }
-    }
-
-    fun buildAccessibilitySettingsIntent(context: Context): Intent {
-        val componentKey = ComponentName(context, SkydiveAccessibilityService::class.java).flattenToString()
-        val args = Bundle().apply {
-            putString(EXTRA_FRAGMENT_ARG_KEY, componentKey)
-        }
-        return Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-            putExtra(EXTRA_FRAGMENT_ARG_KEY, componentKey)
-            putExtra(EXTRA_SHOW_FRAGMENT_ARGS, args)
-        }
-    }
-
     fun openAllFilesSettings(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val intent = Intent(
@@ -160,20 +132,11 @@ object PermissionChecker {
     }
 
     fun openAccessibilitySettings(context: Context) {
-        if (!isAccessibilityEnabled(context)) {
-            pauseOverlayForSystemSettings(context)
-        }
-        val deepLinkOk = runCatching {
-            context.startActivity(buildAccessibilitySettingsIntent(context))
-            true
-        }.getOrDefault(false)
-        if (!deepLinkOk) {
-            runCatching {
-                context.startActivity(
-                    Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                )
-            }
+        runCatching {
+            context.startActivity(
+                Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
         }
     }
 
@@ -183,7 +146,7 @@ object PermissionChecker {
                 Intent(
                     Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                     Uri.parse("package:${context.packageName}")
-                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
         }
     }
@@ -233,15 +196,12 @@ object PermissionChecker {
     }
 
     fun openAppInfoSettings(context: Context) {
-        if (!isAccessibilityEnabled(context)) {
-            pauseOverlayForSystemSettings(context)
-        }
         runCatching {
             context.startActivity(
                 Intent(
                     Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                     Uri.parse("package:${context.packageName}")
-                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
         }
     }

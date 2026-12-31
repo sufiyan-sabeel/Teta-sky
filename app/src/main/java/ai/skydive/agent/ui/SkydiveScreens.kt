@@ -86,7 +86,6 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Psychology
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Stop
-import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.Verified
@@ -320,7 +319,7 @@ private fun CharacterPickerBottomSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "Choose Your Deepx",
+                text = "Choose Your teta(∅)-sky",
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
@@ -501,7 +500,7 @@ fun ConnectScreen(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = "Connect Deepx to AntiGem on another device, or skip this step.",
+                text = "Connect teta(∅)-sky to AntiGem on another device, or skip this step.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -789,16 +788,23 @@ fun PermissionsScreen(
     permissions: SkydivePermissionsState,
     showBack: Boolean = false,
     showOnboardingStep: Boolean = false,
-    highlightRestrictedUnlock: Boolean = false,
     onBack: () -> Unit = {},
+    onRequestFiles: () -> Unit,
     onRequestAccessibility: () -> Unit,
     onOpenAppInfo: () -> Unit = {},
     onRequestOverlay: () -> Unit,
     onRequestMic: () -> Unit,
     onRequestNotifications: () -> Unit,
+    onRequestContacts: () -> Unit,
+    onRequestCalls: () -> Unit,
+    onRequestWriteSettings: () -> Unit,
+    onRequestDnd: () -> Unit = {},
+    onRequestSms: () -> Unit = {},
+    onRequestNotificationReader: () -> Unit = {},
     onContinue: () -> Unit,
     onSkip: () -> Unit = onContinue
 ) {
+    var showOptionalControls by remember { mutableStateOf(ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL) }
     var showRestrictedGuide by remember { mutableStateOf(false) }
     val screenControlBuild = ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL
     val app = LocalContext.current.applicationContext
@@ -859,7 +865,7 @@ fun PermissionsScreen(
                         }
                     }
                     Text(
-                        text = "Simple Permissions",
+                        text = "Let teta(∅)-sky help",
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -877,13 +883,6 @@ fun PermissionsScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = "Only the essentials — no calls, SMS, contacts, or storage access needed.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
             Spacer(modifier = Modifier.height(12.dp))
 
             LinearProgressIndicator(
@@ -899,119 +898,148 @@ fun PermissionsScreen(
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            if (screenControlBuild) {
-                PermissionCard(
-                    icon = Icons.Rounded.TouchApp,
-                    title = "Screen Control (Accessibility)",
-                    description = "Turn on first — lets Deepx tap, scroll & control apps when you ask",
-                    granted = permissions.screenControl,
-                    onClick = onRequestAccessibility
-                )
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU && !permissions.screenControl) {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = if (highlightRestrictedUnlock) {
-                            MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.7f)
-                        } else {
-                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                        },
-                        border = BorderStroke(
-                            1.dp,
-                            if (highlightRestrictedUnlock) {
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
-                            } else {
-                                MaterialTheme.colorScheme.outline.copy(alpha = 0.25f)
-                            }
-                        ),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.LockOpen,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp),
-                                    tint = MaterialTheme.colorScheme.primary
-                                )
-                                Text(
-                                    text = if (highlightRestrictedUnlock) {
-                                        "Blocked ('Restricted setting' / 'App was denied access')?"
-                                    } else {
-                                        "Greyed out or blocked on Android 13–16?"
-                                    },
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
-                            Text(
-                                text = "1. Tap Screen Control → tap Deepx Screen Control once (shows 'Restricted setting' or 'App was denied access'). 2. Tap Open App Info (⋮) → top-right ⋮ → Allow restricted settings. 3. Return to Screen Control & switch ON.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                TextButton(
-                                    onClick = onOpenAppInfo,
-                                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)
-                                ) {
-                                    Text("Open App Info (⋮)", style = MaterialTheme.typography.labelMedium)
-                                }
-                                TextButton(
-                                    onClick = { showRestrictedGuide = true },
-                                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)
-                                ) {
-                                    Text("Full Unlock Guide →", style = MaterialTheme.typography.labelMedium)
-                                }
-                            }
-                        }
-                    }
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-                PermissionCard(
-                    icon = Icons.Rounded.Layers,
-                    title = "Floating Overlay",
-                    description = "Show the floating 3D companion & 1-tap Stop over other apps",
-                    granted = permissions.floatingHelper,
-                    onClick = onRequestOverlay
-                )
-                Spacer(modifier = Modifier.height(10.dp))
-            } else {
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
-                    modifier = Modifier.fillMaxWidth()
+            if (ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL) {
+            PermissionCard(
+                icon = Icons.Rounded.FolderOpen,
+                title = "Files & Videos",
+                description = "Find, OCR, remove backgrounds, and share media",
+                granted = permissions.allFilesAndMedia,
+                onClick = onRequestFiles
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            PermissionCard(
+                icon = Icons.Rounded.TouchApp,
+                title = "Screen Control",
+                description = "Open apps, tap, pinch-zoom, skip ads & capture screen OCR",
+                granted = permissions.screenControl,
+                onClick = onRequestAccessibility
+            )
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU && !permissions.screenControl) {
+                TextButton(
+                    onClick = { showRestrictedGuide = true },
+                    contentPadding = PaddingValues(horizontal = 6.dp, vertical = 0.dp)
                 ) {
+                    Icon(
+                        imageVector = Icons.Rounded.LockOpen,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "Allow the microphone to talk with Deepx. During a call, switch apps to keep your companion in a small floating window.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                        text = "Switch greyed out or 'Restricted setting'? 3-Step Unlock →",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary
                     )
                 }
-                Spacer(modifier = Modifier.height(10.dp))
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            PermissionCard(
+                icon = Icons.Rounded.Layers,
+                title = "Floating HUD & Stop Pill",
+                description = "Quick OCR, Torch, Ad-Skip & 1-tap Stop over any app",
+                granted = permissions.floatingHelper,
+                onClick = onRequestOverlay
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            } else {
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = "Allow the microphone to talk with teta(∅)-sky. During a call, switch apps to keep your companion in a small floating window.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                )
+            }
+            Spacer(modifier = Modifier.height(10.dp))
             }
             PermissionCard(
                 icon = Icons.Rounded.Mic,
                 title = "Microphone",
-                description = "Talk to Deepx for voice calls and spoken commands",
+                description = "Use your voice for calls and questions",
                 granted = permissions.microphone,
                 onClick = onRequestMic
             )
             Spacer(modifier = Modifier.height(10.dp))
             PermissionCard(
                 icon = Icons.Rounded.NotificationsActive,
-                title = "Notifications",
-                description = "Keep live call controls and status visible in your shade",
+                title = "Notifications (optional)",
+                description = "Show the ongoing connection in your notification shade",
                 granted = permissions.backgroundAlert,
                 onClick = onRequestNotifications
             )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            if (ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL) {
+            TextButton(onClick = { showOptionalControls = !showOptionalControls }) {
+                Text(
+                    text = if (showOptionalControls) "Hide extra phone controls" else "Optional: Calls, Contacts, DND, SMS & Notifications",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Icon(
+                    imageVector = if (showOptionalControls) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            AnimatedVisibility(visible = showOptionalControls) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    if (ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL) {
+                        PermissionCard(
+                            icon = Icons.Rounded.Contacts,
+                            title = "Contacts",
+                            description = "Look up family names like Papa or Rahul when calling",
+                            granted = permissions.contacts,
+                            onClick = onRequestContacts
+                        )
+                        PermissionCard(
+                            icon = Icons.Rounded.Phone,
+                            title = "Phone Calls",
+                            description = "Place calls immediately once you tap Confirm",
+                            granted = permissions.callPhone,
+                            onClick = onRequestCalls
+                        )
+                    }
+                    PermissionCard(
+                        icon = Icons.Rounded.Tune,
+                        title = "System Brightness",
+                        description = "Adjust brightness, auto-rotate, and screen sleep",
+                        granted = permissions.writeSettings,
+                        onClick = onRequestWriteSettings
+                    )
+                    PermissionCard(
+                        icon = Icons.Rounded.Notifications,
+                        title = "Do Not Disturb Access",
+                        description = "Toggle DND automatically inside Focus & Night macros",
+                        granted = permissions.dndPolicy,
+                        onClick = onRequestDnd
+                    )
+                    if (ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL) {
+                        PermissionCard(
+                            icon = Icons.Rounded.NotificationsActive,
+                            title = "Notification Reader",
+                            description = "Read and summarize incoming alerts hands-free",
+                            granted = permissions.notificationReader,
+                            onClick = onRequestNotificationReader
+                        )
+                        PermissionCard(
+                            icon = Icons.Rounded.Email,
+                            title = "Direct SMS",
+                            description = "Send confirmed SMS messages without extra taps",
+                            granted = permissions.sendSms,
+                            onClick = onRequestSms
+                        )
+                    }
+                }
+            }
+            } // end if ENABLE_SCREEN_CONTROL optional controls
 
             Spacer(modifier = Modifier.height(14.dp))
         }
@@ -1021,8 +1049,8 @@ fun PermissionsScreen(
             ready && showOnboardingStep -> "Open App"
             ready -> "Done"
             else -> {
-                val next = permissions.missingCoreLabels.firstOrNull() ?: "Permissions"
-                "Enable $next"
+                val missing = permissions.missingCoreLabels.joinToString(", ")
+                "Enable $missing"
             }
         }
         val nextMissingAction: () -> Unit = when {
@@ -1295,7 +1323,7 @@ fun VoiceSetupScreen(
 
             Spacer(modifier = Modifier.height(18.dp))
             Text(
-                text = "Choose Your Deepx",
+                text = "Choose Your teta(∅)-sky",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
                 modifier = Modifier.fillMaxWidth()
@@ -1758,12 +1786,16 @@ fun ConnectedHomeScreen(
     onRequestPermissionMic: () -> Unit = {},
     onRequestPermissionScreen: () -> Unit = {},
     onRequestPermissionOverlay: () -> Unit = {},
+    onRequestPermissionNotifReader: () -> Unit = {},
+    onRequestPermissionContacts: () -> Unit = {},
+    onRequestPermissionCalls: () -> Unit = {},
+    onRequestPermissionSms: () -> Unit = {},
     onRequestPermissionNotifications: () -> Unit = {},
+    onRequestPermissionBattery: () -> Unit = {},
+    onRequestPermissionWriteSettings: () -> Unit = {},
+    onRequestPermissionDnd: () -> Unit = {},
+    onRequestPermissionFiles: () -> Unit = {},
     onRequestPermissionUnlockScreen: () -> Unit = {},
-    availableUpdate: ai.skydive.agent.core.AppUpdateInfo? = null,
-    onDownloadUpdate: (ai.skydive.agent.core.AppUpdateInfo) -> Unit = {},
-    onDismissUpdate: (ai.skydive.agent.core.AppUpdateInfo) -> Unit = {},
-    onCheckForUpdates: ((ai.skydive.agent.core.AppUpdateInfo?) -> Unit) -> Unit = { it(null) },
     onConfirmSensitiveAction: (PendingConfirmation) -> Unit,
     onCancelSensitiveAction: () -> Unit
 ) {
@@ -1824,10 +1856,10 @@ fun ConnectedHomeScreen(
     }
 
     val voiceHintChips = remember {
-        listOf("Who is Elon Musk?", "Open YouTube", "Hi Deepx!")
+        listOf("Who is Elon Musk?", "Open YouTube", "Hi teta(∅)-sky!")
     }
     val chatStarterChips = remember {
-        listOf("Who is Elon Musk?", "Explain black holes", "Hi Deepx!")
+        listOf("Who is Elon Musk?", "Explain black holes", "Hi teta(∅)-sky!")
     }
 
     val isDarkStudio = MaterialTheme.colorScheme.background.luminance() < 0.45f
@@ -1950,71 +1982,6 @@ fun ConnectedHomeScreen(
         }
 
         Spacer(modifier = Modifier.height(6.dp))
-
-        if (availableUpdate != null && !isInLiveCall) {
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.85f),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 6.dp)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 12.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.SystemUpdate,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Update ${availableUpdate.versionTag} available",
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                        if (availableUpdate.summary.isNotBlank()) {
-                            Text(
-                                text = availableUpdate.summary,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
-                    }
-                    Surface(
-                        shape = RoundedCornerShape(999.dp),
-                        color = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.pressBounce { onDownloadUpdate(availableUpdate) }
-                    ) {
-                        Text(
-                            text = "Update",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                        )
-                    }
-                    IconButton(
-                        onClick = { onDismissUpdate(availableUpdate) },
-                        modifier = Modifier.size(28.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Close,
-                            contentDescription = "Dismiss update",
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.size(16.dp)
-                        )
-                    }
-                }
-            }
-        }
 
         if (adaptiveBrief == null && !isInLiveCall) TaskProgress()
         var pendingAiAction by remember { mutableStateOf<(() -> Unit)?>(null) }
@@ -2168,12 +2135,6 @@ fun ConnectedHomeScreen(
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 if (page == null) SettingsIndex(query, { query = it }, status) { page = it }
-                if (page == PrefPage.WORKSPACE) { TetaAgentWorkspaceScreen(onBack = { page = null }); return@Column }
-                if (page == PrefPage.MEMORY_VAULT) { TetaMemoryScreen(onBack = { page = null }); return@Column }
-                if (page == PrefPage.PDF_STUDIO) { TetaPdfStudioScreen(onBack = { page = null }); return@Column }
-                if (page == PrefPage.MCP_SERVERS) { TetaMcpScreen(onBack = { page = null }); return@Column }
-                if (page == PrefPage.GAME_CENTER) { TetaGameCenterScreen(onBack = { page = null }); return@Column }
-                if (page == PrefPage.ABOUT) { TetaAboutScreen(onBack = { page = null }); return@Column }
                 if (page == PrefPage.GUIDE) JarvisQuickGuide(
                     link = { page = PrefPage.MCP }, access = { page = PrefPage.ACCESS },
                     memory = { page = PrefPage.MEMORY }
@@ -2701,7 +2662,7 @@ fun ConnectedHomeScreen(
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text("About you and your preferences", style = MaterialTheme.typography.titleMedium)
                             Text(
-                                text = "Tell Deepx your name, what you do, and how to reply — saved automatically.",
+                                text = "Tell teta(∅)-sky your name, what you do, and how to reply — saved automatically.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -2713,7 +2674,7 @@ fun ConnectedHomeScreen(
                                 AgentPrefs.setUserName(context, it)
                             },
                             label = { Text("Your name") },
-                            placeholder = { Text("e.g. Dipesh") },
+                            placeholder = { Text("e.g. Umaiz") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -2782,7 +2743,7 @@ fun ConnectedHomeScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                                Text("What Deepx remembers", style = MaterialTheme.typography.titleMedium)
+                                Text("What teta(∅)-sky remembers", style = MaterialTheme.typography.titleMedium)
                                 val pinnedCount = memItems.count { it.mode == ai.skydive.agent.core.MemoryMode.ALWAYS }
                                 val smartCount = memItems.size - pinnedCount
                                 Text(
@@ -2876,7 +2837,7 @@ fun ConnectedHomeScreen(
                             OutlinedTextField(
                                 value = memTextInput,
                                 onValueChange = { memTextInput = it },
-                                label = { Text("What should Deepx remember?") },
+                                label = { Text("What should teta(∅)-sky remember?") },
                                 placeholder = { Text("e.g. I love Mahabharat and concise Hinglish replies.") },
                                 minLines = 2,
                                 maxLines = 4,
@@ -3349,7 +3310,7 @@ fun ConnectedHomeScreen(
                                                 localTtsHint = if (ok) {
                                                     "Connected! Using $localTtsVoice with zero API key."
                                                 } else {
-                                                    "Server not reachable — run server/chatterbox_tts_server.py on Mac/PC, or Deepx uses Free Google HD Voice."
+                                                    "Server not reachable — run server/chatterbox_tts_server.py on Mac/PC, or teta(∅)-sky uses Free Google HD Voice."
                                                 }
                                             }
                                         }
@@ -3439,7 +3400,7 @@ fun ConnectedHomeScreen(
                 Text("Conversation style", style = MaterialTheme.typography.titleMedium)
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Choose how formal or friendly Deepx sounds.",
+                    text = "Choose how formal or friendly teta(∅)-sky sounds.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -3481,7 +3442,7 @@ fun ConnectedHomeScreen(
                     // Card 8: On-device AI (Offline Qwen / Gemma)
                 if (page == PrefPage.OFFLINE) {
                     val liteRtState by OnDeviceLiteRtBrain.state.collectAsState()
-                // Local AI Models (Qwen & Gemma) — Download right inside Deepx OR Connect local server
+                // Local AI Models (Qwen & Gemma) — Download right inside teta(∅)-sky OR Connect local server
                 var qwenStatus by remember { mutableStateOf(QwenLocalHub.cachedStatus()) }
                 var qwenChecking by remember { mutableStateOf(false) }
                 var modelFeedback by remember { mutableStateOf<String?>(null) }
@@ -3535,7 +3496,7 @@ fun ConnectedHomeScreen(
                                         } else ""
                                         "Running ${liteRtState.loadedModel} on ${(liteRtState.activeBackend ?: backendPref).uppercase()} · Load ${liteRtState.loadMs} ms$speedTag"
                                     }
-                                    runtimeReady && LocalModelManager.activeReadyModel(context) != null -> "Ready · ${LocalModelManager.activeReadyModel(context)?.displayName} runs directly inside Deepx (GPU with CPU fallback)."
+                                    runtimeReady && LocalModelManager.activeReadyModel(context) != null -> "Ready · ${LocalModelManager.activeReadyModel(context)?.displayName} runs directly inside teta(∅)-sky (GPU with CPU fallback)."
                                     else -> "Runs Qwen 3, Qwen 2.5 & Gemma 4 right on your phone (AntiGem's LiteRT-LM ${LocalModelManager.RUNTIME_VERSION} engine) — zero Termux, zero API key."
                                 },
                                 style = MaterialTheme.typography.bodySmall,
@@ -3563,7 +3524,7 @@ fun ConnectedHomeScreen(
                                         color = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.pressBounce {
                                             val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                            cm.setPrimaryClip(ClipData.newPlainText("Deepx LiteRT-LM Error", err))
+                                            cm.setPrimaryClip(ClipData.newPlainText("teta(∅)-sky LiteRT-LM Error", err))
                                             modelFeedback = "Copied error details!"
                                         }
                                     )
@@ -4193,7 +4154,7 @@ fun ConnectedHomeScreen(
                     Column {
                         Text("Phone controls", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "Choose how Deepx controls apps, reads the screen and uses phone tools.",
+                            text = "Choose how teta(∅)-sky controls apps, reads the screen and uses phone tools.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -4218,7 +4179,7 @@ fun ConnectedHomeScreen(
                         Text("Automation Studio", style = MaterialTheme.typography.titleMedium)
                         Text(
                             text = if (ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL) {
-                                "Choose whether Deepx can call, reply to messages or scroll videos."
+                                "Choose whether teta(∅)-sky can call, reply to messages or scroll videos."
                             } else {
                                 "Set up calls, message drafts and shortcuts."
                             },
@@ -4269,7 +4230,7 @@ fun ConnectedHomeScreen(
                     Column {
                         Text("Show Floating Robot", style = MaterialTheme.typography.titleMedium)
                         Text(
-                            text = "Reopen the floating 3D Deepx icon after tapping Quit",
+                            text = "Reopen the floating 3D teta(∅)-sky icon after tapping Quit",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -4281,42 +4242,9 @@ fun ConnectedHomeScreen(
                     }
                     }
                 } // end PHONE card
-                    // Card 11: Permissions (Simple 4-Permission Setup)
+                    // Card 11: Permissions
                 if (page == PrefPage.ACCESS) {
-                        var checkingUpdate by remember { mutableStateOf(false) }
-                        var updateStatusMsg by remember { mutableStateOf<String?>(null) }
                         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(
-                                text = "Simple permissions only — calls, SMS, contacts & storage permissions have been removed.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 4.dp)
-                            )
-                            if (ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL) {
-                                PermissionCard(
-                                    icon = Icons.Rounded.TouchApp,
-                                    title = "Screen Control (Accessibility)",
-                                    description = "Turn on first — watch screen, tap buttons & control apps",
-                                    granted = permissions.screenControl,
-                                    onClick = onRequestPermissionScreen
-                                )
-                                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU && !permissions.screenControl) {
-                                    PermissionCard(
-                                        icon = Icons.Rounded.LockOpen,
-                                        title = "Unlock Restricted Setting (Android 13–16)",
-                                        description = "Switch greyed out or ⋮ hidden? Tap here for the step-by-step fix",
-                                        granted = false,
-                                        onClick = onRequestPermissionUnlockScreen
-                                    )
-                                }
-                                PermissionCard(
-                                    icon = Icons.Rounded.Layers,
-                                    title = "Floating Overlay",
-                                    description = "Floating 3D Deepx robot & 1-tap Stop over other apps",
-                                    granted = permissions.floatingHelper,
-                                    onClick = onRequestPermissionOverlay
-                                )
-                            }
                             PermissionCard(
                                 icon = Icons.Rounded.Mic,
                                 title = "Microphone",
@@ -4324,6 +4252,78 @@ fun ConnectedHomeScreen(
                                 granted = permissions.microphone,
                                 onClick = onRequestPermissionMic
                             )
+                            if (ai.skydive.agent.BuildConfig.ENABLE_SCREEN_CONTROL) {
+                                PermissionCard(
+                                    icon = Icons.Rounded.FolderOpen,
+                                    title = "All Files & Storage Access",
+                                    description = "Find, OCR, remove backgrounds, and share media",
+                                    granted = permissions.allFilesAndMedia,
+                                    onClick = onRequestPermissionFiles
+                                )
+                                PermissionCard(
+                                    icon = Icons.Rounded.TouchApp,
+                                    title = "Screen Control (Accessibility)",
+                                    description = "Tap first! Watch screen in real time, tap buttons & navigate apps",
+                                    granted = permissions.screenControl,
+                                    onClick = onRequestPermissionScreen
+                                )
+                                PermissionCard(
+                                    icon = Icons.Rounded.LockOpen,
+                                    title = "Restricted Setting Help (Android 13+)",
+                                    description = "If the toggle is greyed out or ⋮ is hidden, tap here for the 3-step unlock",
+                                    granted = permissions.screenControl,
+                                    onClick = onRequestPermissionUnlockScreen
+                                )
+                                PermissionCard(
+                                    icon = Icons.Rounded.NotificationsActive,
+                                    title = "Notification Access",
+                                    description = "Read/reply to WhatsApp & Messenger messages and track reel timing",
+                                    granted = permissions.notificationReader,
+                                    onClick = onRequestPermissionNotifReader
+                                )
+                                PermissionCard(
+                                    icon = Icons.Rounded.Layers,
+                                    title = "Display Over Other Apps",
+                                    description = "Floating teta(∅)-sky robot, live captions & Float call button",
+                                    granted = permissions.floatingHelper,
+                                    onClick = onRequestPermissionOverlay
+                                )
+                                PermissionCard(
+                                    icon = Icons.Rounded.Contacts,
+                                    title = "Contacts",
+                                    description = "Find Dad, Mom and friends by name when calling or messaging",
+                                    granted = permissions.contacts,
+                                    onClick = onRequestPermissionContacts
+                                )
+                                PermissionCard(
+                                    icon = Icons.Rounded.Phone,
+                                    title = "Phone Calls",
+                                    description = "Call saved contacts directly once you confirm",
+                                    granted = permissions.callPhone,
+                                    onClick = onRequestPermissionCalls
+                                )
+                                PermissionCard(
+                                    icon = Icons.Rounded.Email,
+                                    title = "Direct SMS",
+                                    description = "Send confirmed SMS messages hands-free",
+                                    granted = permissions.sendSms,
+                                    onClick = onRequestPermissionSms
+                                )
+                                PermissionCard(
+                                    icon = Icons.Rounded.Tune,
+                                    title = "System Brightness & Settings",
+                                    description = "Adjust brightness, auto-rotate and screen timeout",
+                                    granted = permissions.writeSettings,
+                                    onClick = onRequestPermissionWriteSettings
+                                )
+                                PermissionCard(
+                                    icon = Icons.Rounded.Notifications,
+                                    title = "Do Not Disturb Access",
+                                    description = "Toggle DND inside Focus & Night routines",
+                                    granted = permissions.dndPolicy,
+                                    onClick = onRequestPermissionDnd
+                                )
+                            }
                             PermissionCard(
                                 icon = Icons.Rounded.NotificationsActive,
                                 title = "Notifications",
@@ -4331,58 +4331,20 @@ fun ConnectedHomeScreen(
                                 granted = permissions.backgroundAlert,
                                 onClick = onRequestPermissionNotifications
                             )
+                            PermissionCard(
+                                icon = Icons.Rounded.BatteryChargingFull,
+                                title = "Unrestricted Battery",
+                                description = "Stop Android from pausing Screen Control & auto-scroll",
+                                granted = permissions.batteryUnrestricted,
+                                onClick = onRequestPermissionBattery
+                            )
                             Spacer(Modifier.height(4.dp))
                             Surface(
                                 shape = RoundedCornerShape(20.dp),
                                 color = MaterialTheme.colorScheme.surfaceContainerLow,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Text(
-                                                text = "DeepX Jarvis v${ai.skydive.agent.BuildConfig.VERSION_NAME}",
-                                                style = MaterialTheme.typography.titleSmall
-                                            )
-                                            Text(
-                                                text = availableUpdate?.let { "New version ${it.versionTag} ready to download" }
-                                                    ?: updateStatusMsg
-                                                    ?: "Check for the latest APK update",
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = if (availableUpdate != null) SoftGreen else MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-                                        if (availableUpdate != null) {
-                                            TextButton(onClick = { onDownloadUpdate(availableUpdate) }) {
-                                                Text("Download", style = MaterialTheme.typography.labelLarge)
-                                            }
-                                        } else {
-                                            TextButton(
-                                                enabled = !checkingUpdate,
-                                                onClick = {
-                                                    checkingUpdate = true
-                                                    updateStatusMsg = "Checking…"
-                                                    onCheckForUpdates { found ->
-                                                        checkingUpdate = false
-                                                        updateStatusMsg = if (found != null) {
-                                                            "Update ${found.versionTag} available!"
-                                                        } else {
-                                                            "You're on the latest version."
-                                                        }
-                                                    }
-                                                }
-                                            ) {
-                                                Text(
-                                                    if (checkingUpdate) "Checking…" else "Check Updates",
-                                                    style = MaterialTheme.typography.labelMedium
-                                                )
-                                            }
-                                        }
-                                    }
+                                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                     SystemPickerActions()
                                     var showPrivacySummary by remember { mutableStateOf(false) }
                                     HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.22f))
@@ -5282,11 +5244,11 @@ private fun LivingVoiceOrbPanel(
                 else -> Icons.Rounded.Call
             }
             val ctaLabel = when {
-                isPaused -> "Resume Deepx"
+                isPaused -> "Resume teta(∅)-sky"
                 orbState == VoiceOrbState.LISTENING -> "Live · Tap to Open"
                 orbState == VoiceOrbState.THINKING -> "Thinking… · Cancel"
                 orbState == VoiceOrbState.SPEAKING -> "Interrupt"
-                else -> "Talk to Deepx"
+                else -> "Talk to teta(∅)-sky"
             }
             Row(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -5701,7 +5663,7 @@ private fun AnimatedLiveCaptionCard(
         isPaused -> "Paused"
         orbState == VoiceOrbState.LISTENING -> "I'm listening"
         orbState == VoiceOrbState.THINKING -> "Thinking"
-        orbState == VoiceOrbState.SPEAKING -> "Deepx is speaking"
+        orbState == VoiceOrbState.SPEAKING -> "teta(∅)-sky is speaking"
         else -> if (ownerName.isNotEmpty()) "Here for you, $ownerName" else "Your personal assistant"
     }
     val offlineText by ai.skydive.agent.brain.HybridJarvisBrain.streamingReply.collectAsState()
@@ -5710,7 +5672,7 @@ private fun AnimatedLiveCaptionCard(
     } else ""
     val displayCaption = when {
         orbState == VoiceOrbState.THINKING && !isPaused -> offlineText.ifBlank { thinkingStage }
-        orbState == VoiceOrbState.IDLE && !isPaused && (caption.isBlank() || caption.equals("Tap to talk anytime", ignoreCase = true) || caption.equals("Jarvis ready", ignoreCase = true) || caption.equals("Deepx ready", ignoreCase = true)) ->
+        orbState == VoiceOrbState.IDLE && !isPaused && (caption.isBlank() || caption.equals("Tap to talk anytime", ignoreCase = true) || caption.equals("Jarvis ready", ignoreCase = true) || caption.equals("teta(∅)-sky ready", ignoreCase = true)) ->
             if (ownerName.isNotEmpty()) "Ask anything, $ownerName — I remember your context." else "Ask anything — I remember your context."
         else -> caption
     }
@@ -6043,7 +6005,7 @@ fun RestrictedSettingsGuideDialog(
     val context = LocalContext.current
     var showPowerUserTab by remember { mutableStateOf(false) }
     var copiedAdb by remember { mutableStateOf(false) }
-    val adbCmd = "adb install -r -t DeepX-Jarvis-v${ai.skydive.agent.BuildConfig.VERSION_NAME}.apk"
+    val adbCmd = "adb install -r -t teta-sky-umaiz-sufiyan.apk"
 
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
@@ -6051,12 +6013,12 @@ fun RestrictedSettingsGuideDialog(
         title = {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    "Enable Screen Control (Android 13–16)",
+                    "Enable Screen Control (Android 13+)",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    "Android locks Accessibility for APK downloads until you allow restricted settings once. Deepx auto-hides its floating overlay so nothing blocks taps.",
+                    "Android hides 'Allow restricted settings' until you tap Screen Control once.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -6114,7 +6076,7 @@ fun RestrictedSettingsGuideDialog(
                         ) {
                             Text("1. Tap the greyed-out switch FIRST", style = MaterialTheme.typography.labelLarge)
                             Text(
-                                "Open Accessibility (on Oppo/Realme/OnePlus: Settings → Additional settings → Accessibility → Downloaded apps) → tap Deepx Screen Control once so Android shows 'Restricted setting' or 'App was denied access'. That unlocks the hidden ⋮ menu in App Info.",
+                                "Open Accessibility (on Oppo/Realme/OnePlus: Settings → Additional settings → Accessibility → Downloaded apps) → teta(∅)-sky Screen Control → tap the switch once so Android shows 'Restricted setting'. That unlocks the hidden ⋮ menu in App Info.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -6157,7 +6119,7 @@ fun RestrictedSettingsGuideDialog(
                                 }
                             }
                             Text(
-                                "Tap 'Open App Info' → tap ⋮ (top-right) → choose 'Allow restricted settings' → confirm your PIN or fingerprint. On Android 15/16, if ⋮ is missing, check inside App Info → Permissions, or tap Force Stop and reopen App Info.",
+                                "Tap 'Open App Info' → tap ⋮ (top-right) → choose 'Allow restricted settings' → confirm your PIN or fingerprint.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -6179,9 +6141,9 @@ fun RestrictedSettingsGuideDialog(
                             modifier = Modifier.padding(12.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text("3. Return & switch Deepx ON", style = MaterialTheme.typography.labelLarge, color = SoftGreen)
+                            Text("3. Return & switch teta(∅)-sky ON", style = MaterialTheme.typography.labelLarge, color = SoftGreen)
                             Text(
-                                "Go back to Screen Control → Deepx Screen Control → toggle ON.",
+                                "Go back to Screen Control → teta(∅)-sky → toggle ON. (Works for Notification Access too!)",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -6197,9 +6159,9 @@ fun RestrictedSettingsGuideDialog(
                             modifier = Modifier.padding(12.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Text("Option A · Android 15/16 (If ⋮ is completely hidden)", style = MaterialTheme.typography.labelLarge)
+                            Text("Why Play Store apps don't show this", style = MaterialTheme.typography.labelLarge)
                             Text(
-                                "On some OnePlus, Oppo, Realme, Vivo & Xiaomi Android 15/16 phones, raw APK installs hide the ⋮ button. Uninstall Deepx, install 'APKMirror Installer' or 'SAI (Split APKs Installer)' from Google Play, then install the DeepX APK through it — Android unlocks Screen Control cleanly!",
+                                "Android only enforces Restricted Settings on APKs installed from Files, WhatsApp, or browsers. Play Store apps (and voice keyboards like Wispr Flow) are trusted automatically by Android.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -6214,7 +6176,7 @@ fun RestrictedSettingsGuideDialog(
                             modifier = Modifier.padding(12.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
-                            Text("Option B · Install via ADB (No Restriction)", style = MaterialTheme.typography.labelLarge)
+                            Text("Option A · Install via ADB (No Restriction)", style = MaterialTheme.typography.labelLarge)
                             Text(
                                 "Developer ADB installs aren't flagged by Android 13+ Restricted Settings:",
                                 style = MaterialTheme.typography.bodySmall,
@@ -6253,7 +6215,7 @@ fun RestrictedSettingsGuideDialog(
                             modifier = Modifier.padding(12.dp),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            Text("Option C · Play-Safe Voice Edition", style = MaterialTheme.typography.labelLarge, color = SoftGreen)
+                            Text("Option B · Play-Safe Voice Edition", style = MaterialTheme.typography.labelLarge, color = SoftGreen)
                             Text(
                                 "Install the Voice-only edition (or publish via Google Play) — uses zero Accessibility permissions, so Android never blocks it.",
                                 style = MaterialTheme.typography.bodySmall,
@@ -6363,7 +6325,7 @@ private fun DirectChatPanel(
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                         Icon(
                             imageVector = Icons.Rounded.AutoAwesome,
-                            contentDescription = "Deepx",
+                            contentDescription = "teta(∅)-sky",
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(28.dp)
                         )
@@ -6453,7 +6415,7 @@ private fun DirectChatPanel(
                                         .background(SoftGreen)
                                 )
                                 Text(
-                                    text = "Deepx",
+                                    text = "teta(∅)-sky",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -6622,7 +6584,7 @@ private fun DirectChatPanel(
                 OutlinedTextField(
                     value = draftText,
                     onValueChange = onDraftChange,
-                    placeholder = { Text("Ask Deepx anything…") },
+                    placeholder = { Text("Ask teta(∅)-sky anything…") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(

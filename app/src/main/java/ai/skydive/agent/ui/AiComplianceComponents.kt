@@ -49,7 +49,7 @@ fun ReportAiResponseDialog(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    "Why are you flagging this response? Deepx saves the reason and time on this device. " +
+                    "Why are you flagging this response? teta(∅)-sky saves the reason and time on this device. " +
                         "The developer won’t receive the flag or review the response.",
                     style = MaterialTheme.typography.bodyMedium
                 )
@@ -119,7 +119,7 @@ fun AiPrivacyConsentDialog(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Text("During a voice session, Deepx uses your microphone. A live call can continue in the floating window until you mute or end it.")
+                Text("During a voice session, teta(∅)-sky uses your microphone. A live call can continue in the floating window until you mute or end it.")
                 Text("Cloud features send relevant audio, messages, conversation context or selected images to your configured AI provider (such as Google Gemini). Optional backend speech services receive text only when configured.")
                 Text("A paired assistant can receive your requests. Only share content you’re comfortable sending. AI replies can be wrong.")
                 TextButton(onClick = { showPolicy = true }) { Text("Read the privacy policy") }
@@ -144,16 +144,16 @@ fun PrivacyPolicySummaryDialog(onDismiss: () -> Unit) {
     val flagCount = remember { AgentPrefs.getAiContentFlagCount(context) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Deepx privacy policy") },
+        title = { Text("teta(∅)-sky privacy policy") },
         text = {
             Column(
                 modifier = Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                Text("Applies to Deepx ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelMedium)
+                Text("Applies to teta(∅)-sky ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.labelMedium)
                 PolicySection(
                     "Voice and chat",
-                    "Deepx uses your messages and microphone audio to understand requests and speak replies. Live calls can continue when you switch apps. Mute or end a call to stop microphone input. You can revoke microphone and notification access in Android Settings."
+                    "teta(∅)-sky uses your messages and microphone audio to understand requests and speak replies. Live calls can continue when you switch apps. Mute or end a call to stop microphone input. You can revoke microphone and notification access in Android Settings."
                 )
                 PolicySection(
                     "Cloud providers and local models",
@@ -165,8 +165,8 @@ fun PrivacyPolicySummaryDialog(onDismiss: () -> Unit) {
                 )
                 if (BuildConfig.ENABLE_SCREEN_CONTROL) {
                     PolicySection(
-                        "Screen control & overlay",
-                        "If enabled, screen control can read interface text and perform gestures when you ask, and floating overlay keeps your companion visible across apps. Password and PIN fields are masked. Disable these permissions anytime in Android Settings."
+                        "Developer controls",
+                        "If enabled, screen control can read interface text and perform gestures. Notification access can reveal messages. Screen sharing and connected tools can include other apps’ content in requests. Disable these features in Android Settings when you finish."
                     )
                 }
                 PolicySection(
@@ -175,15 +175,15 @@ fun PrivacyPolicySummaryDialog(onDismiss: () -> Unit) {
                 )
                 PolicySection(
                     "What stays on your phone",
-                    "Deepx stores preferences, conversation history and saved memories to personalize replies. It protects saved API keys and the pairing token with Android Keystore. If secure storage is unavailable, new credentials may work only for the current session. App backups are disabled."
+                    "teta(∅)-sky stores preferences, conversation history and saved memories to personalize replies. It protects saved API keys and the pairing token with Android Keystore. If secure storage is unavailable, new credentials may work only for the current session. App backups are disabled."
                 )
                 PolicySection(
                     "AI flags and safety",
-                    "Check important answers before acting. You have saved $flagCount flags on this device. Deepx keeps a count and the most recent reason and time. Flags stay on this phone. Hiding a reply changes the current chat view only."
+                    "Check important answers before acting. You have saved $flagCount flags on this device. teta(∅)-sky keeps a count and the most recent reason and time. Flags stay on this phone. Hiding a reply changes the current chat view only."
                 )
                 PolicySection(
                     "Removing your data",
-                    "Clear Deepx’s storage in Android Settings or uninstall it to remove local app data, including saved settings, memories and flags. Delete exported files separately. For information already shared, use the receiving provider’s or paired client’s privacy controls."
+                    "Clear teta(∅)-sky’s storage in Android Settings or uninstall it to remove local app data, including saved settings, memories and flags. Delete exported files separately. For information already shared, use the receiving provider’s or paired client’s privacy controls."
                 )
             }
         },

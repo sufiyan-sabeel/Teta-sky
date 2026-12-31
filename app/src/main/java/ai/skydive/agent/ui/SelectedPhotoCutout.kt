@@ -92,7 +92,7 @@ internal fun SelectedPhotoCutout(photo: Uri) {
             text = { Image(bitmap.asImageBitmap(), "Cutout preview", Modifier.fillMaxWidth().heightIn(max = 280.dp)) },
             confirmButton = {
                 TextButton(enabled = !working, onClick = {
-                    runCatching { save.launch("Deepx-cutout.png") }.onFailure {
+                    runCatching { save.launch("teta(∅)-sky-cutout.png") }.onFailure {
                         preview = null
                         status = "No document picker available."
                     }
